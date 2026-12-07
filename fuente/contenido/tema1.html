@@ -25,15 +25,29 @@
       <p data-reveal>Si hubiera que quedarse con una sola lección después de más de una década de experiencia dirigiendo proyectos en el sector financiero, sería esta: por muy robusta que sea la metodología o por muy detallado que se encuentre el cronograma, si el equipo no funciona, el proyecto se tambalea. La experiencia del sector muestra planes impecables, aprobados por comités de riesgo y con presupuesto blindado, que naufragan no por fallas técnicas, sino porque las personas no tenían claras sus responsabilidades o no contaban con las capacidades que el proyecto exigía. Y en banca esto duele el doble, porque los errores no solo son técnicos, sino regulatorios y reputacionales.</p>
       <p data-reveal>Lo curioso es que en muchas entidades financieras todavía se trata la conformación del equipo como un trámite administrativo, casi como un paso posterior a la definición del proyecto. Sin embargo, cuando se entiende bien el problema que se va a resolver, este ya ofrece pistas muy claras sobre qué tipo de personas se van a necesitar. No es lo mismo implementar un modelo de riesgo de crédito bajo Basilea III para una cartera de pymes que montar una plataforma de pagos instantáneos desde cero. El primer caso requiere estadísticos que entiendan de incumplimiento, analistas de negocio que sepan interpretar el comportamiento de los pequeños empresarios y, sobre todo, profesionales de cumplimiento normativo capaces de traducir la regulación en requerimientos concretos. El segundo exige arquitectos de integración, expertos en seguridad informática y líderes capaces de negociar con el área comercial.</p>
 
-      <!-- DETENIDA · Pódcast · con foto (catálogo: ova-episodio). AUDIO PENDIENTE: el Word vincula
-           01_pod_fundamentosyalineacionestrategica.mp3, que no ha llegado (insumos/multimedia/ solo trae el guion);
-           tampoco ha llegado la foto que describe el Word (analistas de una entidad financiera revisando un tablero
-           de calificación de clientes). El Word no trae «Título:» ni «Conductor:» del episodio. Cuando lleguen el
-           audio (a fuente/assets/audio/) y la foto, este hueco se cambia por la pieza piezas/episodio-foto.html con
-           la «Instrucción:» del Word como llamado («Haga clic en el botón para reproducir el audio.») y la
-           transcripción literal del Word (ocho párrafos, de «¿Puede fracasar un proyecto…» a «Gracias por
-           escucharnos.»), que hoy NO está en el curso. -->
-      <div data-ova-hueco="Pódcast · con foto: audio pendiente (01_pod_fundamentosyalineacionestrategica.mp3) y foto pendiente; la transcripción del Word entra con la pieza" data-reveal></div>
+      <!-- Pódcast (catálogo). El Word pide «Pódcast · con foto», pero la foto no ha llegado: mientras tanto, la
+           portada por defecto (la del guion: «Pódcast · portada por defecto»). Audio: el .mp3 que dejó el arquitecto
+           (docs/demo-central/podcast.mp3, 1 min 39 s) con el nombre que vincula el Word, con Plyr de assets/vendor.
+           Llamado: la «Instrucción:» del Word. Título: el del guion del pódcast (el Word no trae «Título:»; capa
+           editorial). Sin «Con …»: el Word no trae «Conductor:». Transcripción: los ocho párrafos literales del Word. -->
+      <section class="ova-episodio" data-reveal>
+        <div class="ova-episodio__cabecera">
+          <div class="ova-episodio__portada"><iconify-icon icon="mdi:microphone-outline" aria-hidden="true"></iconify-icon></div>
+          <div><span class="ova-episodio__eyebrow">Pódcast</span><h3 class="ova-episodio__titulo">Caso de proyecto: el equipo que no hablaba el mismo idioma</h3></div>
+        </div>
+        <p class="ova-llamado"><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el audio.</p>
+        <audio data-ova-plyr preload="metadata"><source src="assets/audio/01_pod_fundamentosyalineacionestrategica.mp3" type="audio/mpeg"></audio>
+        <details class="ova-episodio__transcripcion"><summary>Leer transcripción del pódcast</summary><div class="ova-episodio__texto">
+          <p>¿Puede fracasar un proyecto que tiene a los mejores especialistas del área?</p>
+          <p>Bienvenido al Pódcast de Posgrados de Universidad Central.</p>
+          <p>Usted va a conocer un caso real de conformación de equipos en una entidad financiera. Veremos cómo se armó el equipo, qué falló y cómo se corrigió.</p>
+          <p>Una entidad financiera grande decidió actualizar su sistema de calificación de clientes. El equipo inicial reunió a los mejores ingenieros de datos y a los estadísticos más senior del área de riesgos. Técnicamente, era un equipazo.</p>
+          <p>A los tres meses todo comenzaba a desmoronarse. Nadie había pensado en incluir a alguien de la operación de crédito, a quienes aprueban los desembolsos en el día a día. Los estadísticos construían modelos impecables, pero el personal de la operación se negaba a usarlos: no entendía por qué el modelo rechazaba a un cliente que llevaba años pagando puntual.</p>
+          <p>No era un problema del modelo: era un problema de adopción, de falta de lenguaje común. Fue necesario reconfigurar el equipo e incorporar perfiles de la operación, lo que significó perder dos meses y un presupuesto importante.</p>
+          <p>El equipo no se conforma una sola vez al inicio: se va conformando a medida que se entiende mejor el problema. Su reto: piense en un proyecto que conozca y pregúntese qué área que usará el resultado no estuvo en la mesa desde el comienzo.</p>
+          <p>Esto fue el Pódcast de Posgrados de Universidad Central. Gracias por escucharnos.</p>
+        </div></details>
+      </section>
 
       <p data-reveal>Ese tipo de experiencias enseña que el equipo no se conforma al inicio del proyecto; se va conformando a medida que se entiende mejor el problema, y es necesario tener la humildad para corregir sobre la marcha, incluso si eso significa reconocer ante el comité de dirección que hubo errores en la conformación inicial.</p>
       <p data-reveal>Por eso resulta más conveniente pensar la conformación del equipo desde las capacidades requeridas. El Project Management Institute (PMI, 2021) reconoce al equipo como un componente fundamental del sistema mediante el cual se entrega valor, y plantea que su desarrollo debe considerar el contexto y las características particulares del proyecto. No existe una estructura estándar que funcione de la misma manera para todas las iniciativas. Hay proyectos que pueden ser desarrollados por equipos pequeños; otros requieren la participación de varias áreas, proveedores, consultores y especialistas externos. Incluso dentro del mismo proyecto esta composición puede cambiar: un abogado puede ser indispensable durante una etapa contractual y tener una participación mínima posteriormente; un experto en comunicaciones podría adquirir mayor importancia cuando sea necesario presentar los resultados o acompañar un proceso de adopción.</p>

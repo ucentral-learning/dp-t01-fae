@@ -24,15 +24,31 @@
 
       <p data-reveal>La definición inicial busca darle forma a esa primera idea sin pretender tener todavía todo el proyecto resuelto. También es el momento de contrastar expectativas con la realidad: una buena idea puede no ser viable por restricciones financieras, técnicas, legales, operativas o de tiempo.</p>
 
-      <!-- Video (catálogo) DETENIDO: el Word dice «Vincular video: Pendiente». Va la pieza pendiente con la leyenda
-           literal; cuando llegue el enlace se cambia por la pieza Video (piezas/video.html) con el llamado del Word:
-           «Haga clic en el botón para reproducir el video.» -->
+      <!-- Video (catálogo). El Word dice «Vincular video: Pendiente»; el video lo dejó el arquitecto el 2026-12-07
+           (docs/demo-central/video.mp4, 2 min 52 s; su pie dice «De la necesidad a la definición inicial del
+           proyecto»). Va alojado en el curso (assets/video/, recomprimido de 94 a 9,4 MB a 1080p) con la carátula de
+           la piel; sin «Vimeo» en la carátula porque no viene de allí. Instrucción y leyenda literales del Word. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
       <figure class="ova-figura ova-figura--plana" data-reveal>
-        <div class="ova-pendiente">
-          <div class="ova-pendiente__marco"><iconify-icon icon="mdi:play-box-outline"></iconify-icon></div>
-          <span class="ova-pendiente__tag">Video pendiente</span>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <video controls preload="metadata" playsinline title="De la necesidad a la definición inicial del proyecto: un caso paso a paso" style="position:absolute; inset:0; width:100%; height:100%;">
+              <source src="assets/video/05_video_necesidad-definicion-inicial.mp4" type="video/mp4">
+            </video>
+            <!-- Carátula del video (pieza propia de la piel, INSTITUCION §3): el título es la leyenda del Word; el tema, el de la pantalla. -->
+            <button type="button" class="uc-video-portada" aria-label="Reproducir el video: De la necesidad a la definición inicial del proyecto: un caso paso a paso">
+              <span class="uc-video-portada__flor" aria-hidden="true"></span>
+              <img class="uc-video-portada__logo" src="assets/img/logos/uc-logo-portada.png" alt="" width="720" height="99" />
+              <span class="uc-video-portada__tema">Tema {{NUM}}</span>
+              <span class="uc-video-portada__titulo">De la necesidad a la definición inicial del proyecto: un caso paso a paso</span>
+              <span class="uc-video-portada__nota">Haga clic para reproducir</span>
+              <span class="uc-video-portada__play" aria-hidden="true"><iconify-icon icon="mdi:play"></iconify-icon></span>
+            </button>
+          </div>
         </div>
-        <figcaption class="ova-figura__leyenda">De la necesidad a la definición inicial del proyecto: un caso paso a paso.</figcaption>
+        <figcaption class="ova-figura__leyenda">
+          De la necesidad a la definición inicial del proyecto: un caso paso a paso.
+        </figcaption>
       </figure>
 
       <section class="uc-seccion" id="tema{{NUM}}-1">
