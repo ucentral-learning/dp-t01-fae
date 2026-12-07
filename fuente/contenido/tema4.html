@@ -1,0 +1,146 @@
+      <!-- Banner del tema (D9): el curso trae solo la foto; el marco lo dibuja la piel (.uc-banner-tema).
+           Cuando llegue la foto del tema, quite el comentario:
+      <figure class="uc-banner-tema" data-reveal>
+        <img src="assets/img/curso/banner-tema-{{NUM}}.webp" alt="" />
+      </figure>
+      -->
+
+      <!-- Título literal del DI («4. Estándares y enfoques de gestión»), con el numeral en el eyebrow.
+           Sin lead: el DI trae el propósito del tema en un «Bloque destacado - fondo oscuro», que va abajo. -->
+      <header class="ova-screen__head" data-reveal>
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Estándares y enfoques de gestión</h1>
+      </header>
+
+      <!-- Bloque destacado - fondo oscuro (catálogo) · sin título en el Word. Icono de la Nota del Word: diana con flecha.
+           EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:bullseye-arrow"></iconify-icon></span>
+          <div>
+            <p>El propósito de este tema es que usted <strong>reconozca qué aporta cada estándar de gestión y seleccione, con criterios explícitos, un enfoque predictivo, ágil o híbrido</strong> coherente con las condiciones reales de un proyecto.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>A lo largo de los años, la gestión de proyectos ha acumulado una cantidad importante de estándares, metodologías y buenas prácticas: la Guía del PMBOK®, la norma ISO 21502, PRINCE2, entre otros. Todos ofrecen referentes útiles para organizar el trabajo y tomar decisiones, pero ninguno funciona como una receta infalible. Su verdadero valor está en comprender qué elementos pueden ayudar según el tipo de proyecto, la organización y las condiciones específicas en las que se trabaja.</p>
+      <p data-reveal>Un proyecto de instalación de antenas de internet en el Huila, con un alcance físico claramente definido y riesgos asociados al clima o a la disponibilidad de terrenos, se beneficia de un enfoque predictivo, con hitos claros y una planeación detallada. En cambio, un proyecto para implementar un agente de inteligencia artificial que automatice tareas ofimáticas requiere un enfoque más ágil, porque la solución solo se va ajustando a medida que los usuarios interactúan con el sistema. Y muchos proyectos, como la implementación de un modelo de riesgo de crédito bajo Basilea III, combinan ambos: la regulación exige fechas y requisitos definidos, pero la calibración del modelo con datos reales requiere ciclos de prueba y ajuste.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta»: el color lo pone el título. Icono de la Nota del
+           Word: bombilla. EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:lightbulb-on-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>La decisión sobre el enfoque de gestión no debería responder a modas ni a lo que la organización ha hecho siempre, sino al nivel de incertidumbre del proyecto, a la claridad del alcance y a la capacidad del equipo para adaptarse sobre la marcha. El PMI (2021) lo plantea con claridad: la gestión debe adaptarse al contexto, seleccionando prácticas coherentes con las necesidades reales de cada iniciativa.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="uc-seccion" id="tema{{NUM}}-1" data-reveal>
+        <h2 class="uc-seccion__titulo">4.1. PMBOK, ISO 21502 y PRINCE2</h2>
+      </section>
+
+      <p data-reveal>Al iniciar el estudio de la dirección de proyectos aparecen rápidamente nombres como PMBOK, ISO 21502 y PRINCE2. Suelen mencionarse juntos, pero no deberían entenderse como si fueran lo mismo. Más que discutir cuál es «mejor», resulta útil reconocer qué aporta cada uno.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 2 con Fuente -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 2</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Marcos de referencia para la gestión de proyectos</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Referente</strong></th><th><strong>Mirada principal</strong></th><th><strong>Aporte al proyecto</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PMBOK®</strong> (Project Management Institute)</td><td>Principios, dominios de desempeño y buenas prácticas; su séptima edición se basa en resultados, generación de valor y adaptación.</td><td>Marco amplio para comprender la dirección de proyectos y adaptar las prácticas a cada contexto.</td></tr>
+            <tr><td><strong>ISO 21502</strong> (International Organization for Standardization)</td><td>Orientación internacional para la gestión de proyectos, aplicable a cualquier tamaño, complejidad o enfoque.</td><td>Referencia común que puede integrarse con otros sistemas y estándares ISO que la organización ya utiliza.</td></tr>
+            <tr><td><strong>PRINCE2</strong> (PeopleCert)</td><td>Método estructurado de principios, prácticas y procesos, con responsabilidades y mecanismos de decisión claros.</td><td>Gobernanza y justificación de negocio vigente durante todo el ciclo de vida: no basta con que el proyecto tuviera sentido al aprobarse.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de PMI (2021), International Organization for Standardization (2020) y PeopleCert International (2023).</p>
+      </figure>
+
+      <p data-reveal>En una organización pueden incluso encontrarse elementos de varios de estos referentes trabajando juntos, especialmente cuando la intención es adaptar la gestión a las características reales del proyecto y no cumplir un estándar únicamente por seguirlo.</p>
+
+      <section class="uc-seccion" id="tema{{NUM}}-2" data-reveal>
+        <h2 class="uc-seccion__titulo">4.2. Enfoques predictivos, ágiles e híbridos</h2>
+      </section>
+
+      <p data-reveal>No todos los proyectos necesitan gestionarse de la misma manera. La diferencia está en cuánto se conoce al inicio, qué nivel de incertidumbre se enfrenta y con qué frecuencia es necesario validar los resultados.</p>
+
+      <!-- Pestañas verticales (catálogo) · «Pestaña N» no se muestra; el Word no trae «Título del contenido» -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres enfoques de gestión</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--vertical" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Predictivo</strong></button>
+          <button class="ova-tabs__btn"><strong>Ágil</strong></button>
+          <button class="ova-tabs__btn"><strong>Híbrido</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active">
+            <p><strong>Resulta útil cuando</strong> los requisitos son relativamente claros y estables desde el comienzo y es posible construir una planeación detallada antes de iniciar la ejecución. <strong>Forma de trabajo:</strong> se organiza el trabajo de manera secuencial y se controla el avance frente a una línea base previamente establecida.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <p><strong>Resulta útil cuando</strong> existe incertidumbre, los usuarios necesitan probar soluciones o los requerimientos pueden evolucionar. <strong>Forma de trabajo:</strong> se avanza mediante ciclos cortos, se entregan resultados parciales, se recibe retroalimentación y se ajusta el trabajo a partir de lo aprendido (Rubio, 2020).</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <p><strong>Resulta útil cuando</strong> conviven componentes que pueden planearse con precisión y otros que necesitan flexibilidad. <strong>Forma de trabajo:</strong> combina prácticas; por ejemplo, el presupuesto, la contratación y las fechas generales se gestionan de manera predictiva, mientras las funcionalidades se desarrollan en iteraciones validadas con los usuarios.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Ser ágil no quiere decir trabajar sin planificación, de la misma manera que utilizar un enfoque predictivo no implica impedir cualquier cambio (PMI, 2021). La pregunta no es qué enfoque está de moda, sino qué tan cierto es lo que se sabe del proyecto al comenzar.</p>
+
+      <section class="uc-seccion" id="tema{{NUM}}-3" data-reveal>
+        <h2 class="uc-seccion__titulo">4.3. Selección del enfoque de gestión</h2>
+      </section>
+
+      <p data-reveal>Elegir el enfoque de gestión no debería convertirse en una discusión sobre si lo ágil es mejor que lo predictivo. La pregunta realmente útil es cuál funciona mejor para las condiciones del proyecto. Si se conoce con suficiente claridad el resultado esperado, los requisitos son estables y realizar cambios durante la ejecución resulta costoso, un enfoque predictivo puede ser adecuado. Si existe incertidumbre, es necesario aprender durante el desarrollo o resulta importante recibir retroalimentación frecuente de los usuarios, trabajar de manera ágil puede resultar más conveniente. Y cuando estas condiciones se mezclan, un enfoque híbrido permite manejar de forma diferente los componentes que requieren estabilidad y los que necesitan adaptación (PMI, 2021).</p>
+      <p data-reveal>La decisión puede apoyarse en aspectos bastante concretos:</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 3 con Nota y Fuente -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 3</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Criterios para seleccionar el enfoque de gestión</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Criterio</strong></th><th><strong>Orienta hacia lo predictivo cuando…</strong></th><th><strong>Orienta hacia lo ágil cuando…</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Claridad de los requisitos</td><td>Están definidos desde el inicio.</td><td>Se descubren durante el desarrollo.</td></tr>
+            <tr><td>Nivel de incertidumbre</td><td>Es bajo y los riesgos son conocidos.</td><td>Es alto o es necesario aprender sobre la marcha.</td></tr>
+            <tr><td>Entregas parciales</td><td>El resultado solo tiene valor completo.</td><td>Pueden entregarse partes útiles de forma temprana.</td></tr>
+            <tr><td>Participación de los usuarios</td><td>Se concentra en momentos definidos.</td><td>Es frecuente y necesaria para validar.</td></tr>
+            <tr><td>Costo de los cambios</td><td>Cambiar durante la ejecución es muy costoso.</td><td>Los cambios pueden incorporarse a bajo costo.</td></tr>
+            <tr><td>Restricciones regulatorias</td><td>Exigen fechas y requisitos fijos.</td><td>Admiten ajustes progresivos.</td></tr>
+            <tr><td>Características del equipo</td><td>Está habituado a trabajar contra una línea base.</td><td>Tiene autonomía y capacidad para adaptarse.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Cuando los criterios apuntan en direcciones distintas para diferentes componentes del proyecto, la opción coherente suele ser un enfoque híbrido.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de PMI (2021) y Rubio (2020).</p>
+      </figure>
+
+      <p data-reveal>Incluso dentro de una misma organización pueden coexistir enfoques diferentes: proyectos de infraestructura que necesitan una planificación definida y soluciones digitales que requieren probar funcionalidades y ajustarlas a partir de la experiencia del usuario. Más que adoptar una metodología por costumbre, interesa seleccionar una forma de trabajo que ayude al equipo a gestionar las condiciones reales de la iniciativa, no forzar el proyecto a encajar en una fórmula preestablecida.</p>
+
+      <!-- Pregunta (catálogo) · instrucción del Word -->
+      <h3 class="ova-rotulo" data-reveal><strong>Compruebe su comprensión: selección del enfoque de gestión</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione la respuesta correcta.</p>
+      <div class="ova-quiz" data-reveal>
+        <p class="ova-quiz__contexto">Una entidad financiera debe implementar un modelo de riesgo de crédito bajo Basilea III. El regulador fijó la fecha de entrada en vigor y los requisitos mínimos, pero la calibración del modelo con datos reales exigirá varias rondas de prueba y ajuste.</p>
+        <h3 class="ova-quiz__question">¿Qué enfoque de gestión resulta más coherente con estas condiciones?</h3>
+        <div class="ova-quiz__opts">
+          <button class="ova-quiz__opt" data-correct="false"><strong>A.</strong> Predictivo, porque existe una fecha regulatoria que no se puede mover.</button>
+          <button class="ova-quiz__opt" data-correct="false"><strong>B.</strong> Ágil, porque el modelo requiere iteraciones.</button>
+          <button class="ova-quiz__opt" data-correct="true"><strong>C.</strong> Híbrido: gestión predictiva de los requisitos regulatorios y las fechas, e iteraciones para el desarrollo y la calibración del modelo.</button>
+          <button class="ova-quiz__opt" data-correct="false"><strong>D.</strong> Ninguno en particular; basta con aplicar PRINCE2.</button>
+        </div>
+        <div class="ova-quiz__feedback"
+             data-correct="¡Excelente! Cuando conviven componentes estables y componentes inciertos, un enfoque híbrido permite gestionar cada uno de la forma que le conviene."
+             data-wrong="Revise los criterios de selección. El caso combina requisitos y fechas fijas con un desarrollo que necesita ciclos de prueba y ajuste; un solo enfoque dejaría desatendida una de las dos condiciones."></div>
+      </div>

@@ -1,0 +1,137 @@
+      <!-- Banner del tema (D9): el curso trae solo la foto; el marco lo dibuja la piel (.uc-banner-tema).
+           Cuando llegue la foto del tema, quite el comentario:
+      <figure class="uc-banner-tema" data-reveal>
+        <img src="assets/img/curso/banner-tema-{{NUM}}.webp" alt="" />
+      </figure>
+      -->
+
+      <header class="ova-screen__head" data-reveal>
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Formalización del proyecto</h1>
+      </header>
+
+      <!-- Bloque destacado - fondo oscuro (catálogo) · sin título en el Word; icono de la nota: diana con flecha -->
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:bullseye-arrow"></iconify-icon></span>
+          <div>
+            <p>El propósito de este tema es que usted <strong>formalice un proyecto mediante el acta de constitución, la identificación inicial de interesados y la asignación de roles y responsabilidades</strong>, de modo que exista una referencia común sobre qué se autoriza y quién decide.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Hasta este momento se ha trabajado con una iniciativa que ya tiene una necesidad identificada, unos objetivos iniciales, una primera delimitación del alcance y una revisión de su viabilidad. Si la organización decide avanzar, es necesario dejar algunos de estos elementos formalmente establecidos. Esto evita que el proyecto comience solamente a partir de conversaciones, correos o acuerdos que cada participante puede interpretar de manera diferente. Hay proyectos que arrancaron con grandes expectativas, pero se desmoronaron porque nunca quedó claro quién decidía qué, o porque cada área entendió el alcance de forma distinta.</p>
+
+      <p data-reveal>En esta etapa tampoco se busca construir toda la planeación del proyecto. Lo que se necesita es información suficiente para reconocer formalmente su existencia y organizar las primeras responsabilidades (PMI, 2021).</p>
+
+      <section class="uc-seccion" id="tema{{NUM}}-1">
+        <h2 class="uc-seccion__titulo" data-reveal>6.1. Acta de constitución</h2>
+
+        <p data-reveal>El <strong>acta de constitución</strong> representa el momento en que la iniciativa deja de ser solamente una propuesta y pasa a ser reconocida formalmente como proyecto. El PMI (2021) la plantea como el documento que autoriza formalmente el proyecto y otorga al director la autoridad para utilizar recursos organizacionales en las actividades correspondientes.</p>
+
+        <!-- Lista de viñetas con cuadro (catálogo) · la frase que la introduce va en negrilla en el Word -->
+        <p data-reveal><strong>Elementos básicos que deja claros el acta:</strong></p>
+        <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+          <li>Propósito del proyecto y objetivos iniciales.</li>
+          <li>Alcance de alto nivel y principales entregables.</li>
+          <li>Supuestos y restricciones.</li>
+          <li>Riesgos que ya pueden identificarse.</li>
+          <li>Recursos inicialmente disponibles.</li>
+          <li>Patrocinador de la iniciativa y responsable de dirigirla.</li>
+        </ul>
+
+        <p data-reveal>No es necesario convertir el acta en un documento excesivamente extenso. Si para aprobar una iniciativa se requiere describir cada actividad de los próximos meses, probablemente se está entrando demasiado pronto en la planeación detallada. Lo que se busca es dejar claro por qué se desarrolla el proyecto, qué se espera conseguir y bajo qué condiciones iniciales se autoriza. También es normal que parte de esta información cambie: se trabaja con lo que se conoce al inicio.</p>
+      </section>
+
+      <section class="uc-seccion" id="tema{{NUM}}-2">
+        <h2 class="uc-seccion__titulo" data-reveal>6.2. Identificación de interesados</h2>
+
+        <p data-reveal>Un proyecto rara vez afecta solamente a quienes hacen parte del equipo. Alrededor de la iniciativa se encuentran personas, grupos y organizaciones que pueden influir en las decisiones, aportar recursos, establecer condiciones o verse afectados por los resultados: los <strong>interesados</strong> o <em>stakeholders</em>. Pueden ser desde el patrocinador, clientes y usuarios hasta áreas internas, proveedores, entidades regulatorias o comunidades. Identificarlos desde el comienzo permite entender mejor el entorno y evita descubrir demasiado tarde que una persona con alta capacidad de influencia nunca fue considerada. No es raro que un proyecto se complique porque no se tuvo en cuenta a un área que terminó siendo clave para la adopción de los resultados.</p>
+
+        <p data-reveal>No todos los interesados necesitan el mismo nivel de atención. Una primera revisión puede considerar su interés frente al proyecto, su capacidad de influencia, sus expectativas y el posible impacto de las decisiones que se tomen.</p>
+
+        <!-- Tarjetas conectadas - clara (catálogo) · iconos de las notas del Word: personas alrededor de una mesa,
+             globo de conversación con signo de interrogación, megáfono -->
+        <h3 class="ova-rotulo" data-reveal><strong>Niveles de participación de los interesados</strong></h3>
+        <div class="ova-tarjetas ova-tarjetas--conectadas ova-tarjetas--claras" data-reveal>
+          <div class="ova-tarjeta">
+            <div class="ova-tarjeta__cuerpo">
+              <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:account-group-outline"></iconify-icon></div>
+              <h4>Participación permanente</h4>
+              <p>Interesados que intervienen de forma continua en las decisiones y el desarrollo del proyecto.</p>
+            </div>
+          </div>
+          <div class="ova-tarjeta">
+            <div class="ova-tarjeta__cuerpo">
+              <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:chat-question-outline"></iconify-icon></div>
+              <h4>Consulta en momentos determinados</h4>
+              <p>Interesados a quienes se consulta cuando sus conocimientos o su aprobación son necesarios.</p>
+            </div>
+          </div>
+          <div class="ova-tarjeta">
+            <div class="ova-tarjeta__cuerpo">
+              <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:bullhorn-outline"></iconify-icon></div>
+              <h4>Información</h4>
+              <p>Interesados que solo necesitan mantenerse informados sobre el avance y los resultados.</p>
+            </div>
+          </div>
+        </div>
+
+        <p data-reveal>El PMI (2021) da especial importancia a la participación de los interesados, porque sus necesidades y percepciones pueden afectar tanto el desarrollo del proyecto como el valor finalmente obtenido.</p>
+      </section>
+
+      <section class="uc-seccion" id="tema{{NUM}}-3">
+        <h2 class="uc-seccion__titulo" data-reveal>6.3. Roles y responsabilidades iniciales</h2>
+
+        <p data-reveal>Con el proyecto autorizado y los principales interesados identificados, es necesario establecer quién asumirá las primeras responsabilidades. No hace falta definir hasta el último detalle de la estructura, pero sí evitar situaciones comunes como tener varias personas tomando la misma decisión o actividades importantes de las que nadie se reconoce responsable. Hay proyectos donde las responsabilidades quedan tan difusas que el equipo termina dedicando más tiempo a definir quién hace qué que a ejecutar.</p>
+
+        <p data-reveal>El patrocinador proporciona respaldo y facilita decisiones de nivel organizacional; el director del proyecto coordina la iniciativa y orienta el trabajo; el equipo desarrolla las actividades necesarias, y otros especialistas pueden incorporarse según las necesidades que aparezcan. Son los mismos roles del tema 1, ahora asignados a personas concretas.</p>
+
+        <p data-reveal>Estas responsabilidades pueden apoyarse posteriormente en herramientas como la:</p>
+
+        <!-- Botón de ventana modal (catálogo) · sin «Título de la ventana:» en el Word: la ventana lleva el título del
+             botón. «Título del botón:» y «Texto de la ventana:» no se muestran. -->
+        <div class="ova-ventana" data-reveal>
+          <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="ventana-matriz-raci"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Matriz RACI</button>
+          <div class="ova-modal" id="ventana-matriz-raci"><div class="ova-modal__dialog">
+            <div class="ova-modal__head"><h3>Matriz RACI</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+            <div class="ova-modal__body">
+              <p>Herramienta para aclarar responsabilidades frente a las actividades del proyecto. Diferencia quién <strong>ejecuta</strong> (R, <em>responsible</em>), quién <strong>responde</strong> por el resultado (A, <em>accountable</em>), quién debe ser <strong>consultado</strong> (C, <em>consulted</em>) y quién debe mantenerse <strong>informado</strong> (I, <em>informed</em>). Es especialmente útil cuando intervienen varias áreas y existen actividades compartidas.</p>
+            </div>
+            <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+          </div></div>
+        </div>
+
+        <p data-reveal>Lo importante inicialmente es que las personas sepan qué se espera de ellas y hasta dónde llega su capacidad de decisión. En proyectos pequeños, una misma persona puede asumir varias responsabilidades; iniciativas más complejas necesitarán distribuirlas entre diferentes perfiles. La estructura debería responder a las necesidades reales del proyecto y no simplemente reproducir el organigrama de la organización.</p>
+
+        <!-- Bloque destacado - fondo de color (catálogo) · icono de la nota: mano con lápiz. El título no es uno de
+             los cinco del catálogo y la nota no pide color: va el tono «para reflexionar» (decisión por confirmar). -->
+        <div class="ova-destacados ova-destacados--color" data-reveal>
+          <div class="ova-destacado ova-destacado--reflexion">
+            <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:lead-pencil"></iconify-icon></span>
+            <div>
+              <h4 class="ova-destacado__titulo">Póngase a prueba</h4>
+              <p>Recupere el texto que escribió en el reto de apertura de esta unidad, sobre un proyecto que comenzó con una solución ya decidida. Reléalo y responda: ¿qué información habría permitido identificar la necesidad real?, ¿qué capacidades o áreas faltaron en el equipo?, ¿qué dimensión de la viabilidad no se revisó? Luego reescriba su análisis en un párrafo usando al menos tres conceptos técnicos de la unidad. La distancia entre ambas versiones es una medida directa de lo que aprendió. Esta práctica es formativa y no forma parte de ninguna actividad calificada.</p>
+            </div>
+          </div>
+        </div>
+
+        <p data-reveal>Con esto cierra la unidad. Usted dispone ahora de criterios para conformar un equipo desde las capacidades que el proyecto exige, de los fundamentos para ubicar un proyecto dentro de la estrategia y de una ruta para definirlo y formalizarlo antes de planearlo en detalle.</p>
+
+        <!-- Pregunta (catálogo) · «(correcta)» marca la opción B y no se muestra -->
+        <h3 class="ova-rotulo" data-reveal><strong>Compruebe su comprensión: formalización del proyecto</strong></h3>
+        <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione la respuesta correcta.</p>
+        <div class="ova-quiz" data-reveal>
+          <p class="ova-quiz__contexto">Un proyecto de nuevo canal de pagos fue aprobado por correo electrónico. A las tres semanas, el área comercial y el área de tecnología discuten porque cada una entendió un alcance distinto, y nadie sabe quién puede resolver el desacuerdo.</p>
+          <h3 class="ova-quiz__question">¿Qué habría prevenido mejor esta situación?</h3>
+          <div class="ova-quiz__opts">
+            <button class="ova-quiz__opt" data-correct="false"><strong>A.</strong> Un cronograma detallado de todas las actividades del proyecto.</button>
+            <button class="ova-quiz__opt" data-correct="true"><strong>B.</strong> Un acta de constitución que dejara claros el propósito, el alcance de alto nivel, el patrocinador, el director y su autoridad.</button>
+            <button class="ova-quiz__opt" data-correct="false"><strong>C.</strong> Incorporar a más especialistas al equipo.</button>
+            <button class="ova-quiz__opt" data-correct="false"><strong>D.</strong> Cambiar a un enfoque ágil.</button>
+          </div>
+          <div class="ova-quiz__feedback"
+               data-correct="¡Correcto! El acta crea una referencia común sobre qué se autoriza y quién decide, y otorga autoridad al director para usar recursos."
+               data-wrong="El problema no es de planeación detallada, de capacidades ni de enfoque, sino de formalización: no existe un documento que autorice el proyecto y fije su alcance y sus responsables."></div>
+        </div>
+      </section>

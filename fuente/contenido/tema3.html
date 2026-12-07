@@ -1,0 +1,245 @@
+      <!-- Banner del tema (D9): el curso trae solo la foto; el marco lo dibuja la piel (.uc-banner-tema).
+           Cuando llegue la foto del tema, quite el comentario:
+      <figure class="uc-banner-tema" data-reveal>
+        <img src="assets/img/curso/banner-tema-{{NUM}}.webp" alt="" />
+      </figure>
+      -->
+
+      <!-- Título literal del DI («3. Fundamentos de la dirección de proyectos»), con el numeral en el eyebrow.
+           Sin lead: el DI trae el propósito del tema en un «Bloque destacado - fondo oscuro», que va abajo. -->
+      <header class="ova-screen__head" data-reveal>
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Fundamentos de la dirección de proyectos</h1>
+      </header>
+
+      <!-- Bloque destacado - fondo oscuro (catálogo) · sin título en el Word. Icono de la Nota del Word: diana con flecha.
+           EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:bullseye-arrow"></iconify-icon></span>
+          <div>
+            <p>El propósito de este tema es que usted <strong>distinga un proyecto de la operación cotidiana, reconozca los niveles de proyecto, programa y portafolio, y explique cómo un proyecto crea valor</strong> cuando se mantiene alineado con los objetivos estratégicos.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Las organizaciones emprenden proyectos cuando necesitan transformar una situación, resolver un problema o aprovechar una oportunidad. Implementar una nueva tecnología, lanzar un producto, abrir una sede o rediseñar un proceso son iniciativas que se diferencian de la operación cotidiana porque tienen un propósito claro, consumen recursos y se desarrollan en un tiempo determinado. La dirección de proyectos es el oficio de organizar todo eso para convertir una necesidad en resultados concretos, integrando personas, recursos y decisiones alrededor de un objetivo.</p>
+      <p data-reveal>Pero hoy dirigir un proyecto va más allá de cumplir con el presupuesto y el cronograma. También implica preguntarse qué valor aporta realmente la iniciativa y si lo que se está haciendo responde a la necesidad que le dio origen. Hay proyectos que cumplieron técnicamente con lo planeado, que entregaron a tiempo y dentro del presupuesto, pero que al final generaron poco valor porque se desconectaron de lo que la organización realmente necesitaba. Por eso la dirección de proyectos se entiende hoy como un vínculo entre la necesidad, los resultados esperados y los objetivos estratégicos (PMI, 2021).</p>
+
+      <!-- Video (catálogo) · Vimeo, enlace del Word (el Word trae un «?» suelto después del enlace: no va). Instrucción y leyenda literales. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://player.vimeo.com/video/1222740800" title="Fundamentos de la dirección de proyectos: de la necesidad a la iniciativa estructurada" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+            <!-- Carátula del video (pieza propia de la piel, INSTITUCION §3): el título es la leyenda del Word; el tema, el de la pantalla. -->
+            <button type="button" class="uc-video-portada" aria-label="Reproducir el video: Fundamentos de la dirección de proyectos: de la necesidad a la iniciativa estructurada">
+              <span class="uc-video-portada__flor" aria-hidden="true"></span>
+              <img class="uc-video-portada__logo" src="assets/img/logos/uc-logo-portada.png" alt="" width="720" height="99" />
+              <span class="uc-video-portada__tema">Tema {{NUM}}</span>
+              <span class="uc-video-portada__titulo">Fundamentos de la dirección de proyectos: de la necesidad a la iniciativa estructurada</span>
+              <span class="uc-video-portada__nota">Haga clic para reproducir</span>
+              <span class="uc-video-portada__play" aria-hidden="true"><iconify-icon icon="mdi:play"></iconify-icon></span>
+              <span class="uc-video-portada__origen">Vimeo</span>
+            </button>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          Fundamentos de la dirección de proyectos: de la necesidad a la iniciativa estructurada.
+        </figcaption>
+      </figure>
+
+      <section class="uc-seccion" id="tema{{NUM}}-1" data-reveal>
+        <h2 class="uc-seccion__titulo">3.1. Conceptos básicos y ciclo de vida</h2>
+      </section>
+
+      <p data-reveal>Un proyecto no empieza cuando alguien escribe un cronograma o asigna un presupuesto. Empieza mucho antes, cuando alguien identifica una necesidad, un problema que hay que resolver o una oportunidad que vale la pena aprovechar. Puede ser reducir los tiempos de un proceso que no funciona, desarrollar un producto que el mercado está pidiendo, responder a una nueva regulación o incorporar una tecnología que cambie la forma de hacer las cosas. Lo importante es que hay una situación actual que se quiere modificar y un resultado que se espera alcanzar: el proyecto es el vehículo para pasar de un punto A a un punto B.</p>
+
+      <!-- Botón de ventana modal (catálogo) · sin «Título de la ventana» en el Word: lleva el del botón -->
+      <div class="ova-ventana" data-reveal>
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="ventana-t3-proyecto"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Proyecto</button>
+        <div class="ova-modal" id="ventana-t3-proyecto"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Proyecto</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Esfuerzo temporal que se lleva a cabo para crear un producto, servicio o resultado único (PMI, 2021). <strong>Temporal</strong> no significa corto: significa que tiene un inicio y un final claros. Eso lo diferencia de las operaciones del día a día: procesar la nómina todos los meses es una operación recurrente; implementar un nuevo sistema para automatizarla es un proyecto.</p>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>Desde que se detecta una necesidad hasta que se entrega el resultado transcurre lo que se conoce como <strong>ciclo de vida del proyecto</strong>. Y aquí la experiencia muestra algo importante: no todos los proyectos recorren el mismo camino ni necesitan las mismas etapas.</p>
+      <p data-reveal>Un proyecto de originación de créditos en un banco no sigue las mismas fases que uno de migración de datos: en el primero, las pruebas con usuarios y la validación con cumplimiento normativo suelen ser críticas; en el segundo, lo que define el éxito es la integridad de los datos migrados. En un proyecto para instalar antenas de internet en el Huila, el estudio de cobertura, la negociación con propietarios de terrenos y la logística en zonas de difícil acceso pueden ser tan determinantes como la instalación técnica. Y un agente de inteligencia artificial para tareas ofimáticas requiere identificar procesos repetitivos, entrenar el modelo con datos reales y probar su usabilidad con los usuarios.</p>
+      <p data-reveal>A pesar de estas diferencias, es posible reconocer un recorrido general. El PMI (2021) plantea que las fases deben responder a las características de cada proyecto, así que el ciclo de vida funciona más como un marco para ordenar el trabajo que como una receta fija.</p>
+
+      <!-- Ruta en zigzag - con iconos (catálogo) · «Paso N» no se muestra. Iconos de las Notas del Word (signo de interrogación,
+           portapapeles, engranajes en movimiento, caja con marca de verificación). EDITORIAL · el icono mdi concreto. -->
+      <h4 class="ova-rotulo" data-reveal><strong>Ciclo de vida del proyecto: de una necesidad a resultados que generan valor</strong></h4>
+      <ol class="ova-ruta ova-ruta--texto ova-ruta--iconos" data-reveal>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:help-circle-outline"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Necesidad, problema u oportunidad</strong></h4><p>Se identifica la situación actual que requiere un cambio o la oportunidad que se quiere aprovechar.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:clipboard-text-outline"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Estructuración del proyecto</strong></h4><p>Se definen objetivos, alcance, recursos, plan inicial y la forma en que se gestionará la iniciativa.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:cogs"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Desarrollo</strong></h4><p>Se ejecuta el plan, se hace seguimiento al trabajo y se toman decisiones para avanzar.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true"><iconify-icon icon="mdi:package-variant-closed-check"></iconify-icon></span>
+          <div class="ova-ruta__texto"><h4><strong>Entrega de resultados</strong></h4><p>Se entregan los productos, servicios o resultados y se cierra el proyecto formalmente. Lo aprendido se documenta para mejorar futuros proyectos.</p></div>
+        </li>
+      </ol>
+
+      <p data-reveal>Algunos proyectos son secuenciales; otros avanzan por ciclos cortos, ajustan y vuelven atrás cuando es necesario. En la práctica, el recorrido suele tener avances, ajustes y algunas devoluciones; lo importante es detectar los problemas a tiempo para que el reproceso no sea demasiado costoso. Y, sobre todo, no perder de vista la situación que originó el proyecto: es la única referencia que permite valorar, al final, si el resultado realmente resolvió el problema o aprovechó la oportunidad.</p>
+
+      <section class="uc-seccion" id="tema{{NUM}}-2" data-reveal>
+        <h2 class="uc-seccion__titulo">3.2. Proyectos, programas y portafolios</h2>
+      </section>
+
+      <p data-reveal>No todas las iniciativas que desarrolla una organización tienen el mismo alcance ni deberían gestionarse de forma aislada. Un proyecto responde a una necesidad concreta y busca un resultado específico en un periodo determinado. Pero cuando varios proyectos están relacionados, y gestionarlos juntos permite obtener beneficios que no se alcanzarían por separado, se está hablando de un <strong>programa</strong> (PMI, 2021).</p>
+
+      <!-- Slide - con fondo (catálogo) · fondos de las Notas del Word (azul, verde, naranja); el número lo pone el componente.
+           El Word no vincula imagen: va un icono en el disco. EDITORIAL · el icono mdi de cada slide. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Programas en tres sectores</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide ova-carrusel--fondo" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide ova-carrusel__lamina ova-carrusel__lamina--azul">
+            <span class="ova-carrusel__num" aria-hidden="true">01</span>
+            <div class="ova-carrusel__texto">
+              <h4><strong>Transformación digital en una entidad financiera</strong></h4>
+              <p>Un programa puede incluir la implementación de un nuevo sistema de originación de créditos, la automatización de los procesos de validación y desembolso, y el desarrollo de capacidades digitales en el área comercial. Cada proyecto tiene su equipo y cronograma, pero si todos apuntan a mejorar la experiencia del cliente, coordinarlos como programa evita duplicidades y alinea los esfuerzos.</p>
+            </div>
+            <div class="ova-carrusel__arte" aria-hidden="true"><span class="ova-carrusel__anillo"></span><span class="ova-carrusel__disco"><iconify-icon icon="mdi:bank-outline"></iconify-icon></span></div>
+          </div>
+          <div class="ova-carrusel__slide ova-carrusel__lamina ova-carrusel__lamina--verde">
+            <span class="ova-carrusel__num" aria-hidden="true">02</span>
+            <div class="ova-carrusel__texto">
+              <h4><strong>Expansión de cobertura en el Huila</strong></h4>
+              <p>Un programa de telecomunicaciones puede incluir el despliegue de antenas en zonas urbanas y rurales, la instalación de fibra óptica hacia la red troncal y la capacitación de técnicos locales. Gestionados como programa, se optimiza la logística, se negocia mejor con proveedores y la cobertura llega de forma homogénea al territorio.</p>
+            </div>
+            <div class="ova-carrusel__arte" aria-hidden="true"><span class="ova-carrusel__anillo"></span><span class="ova-carrusel__disco"><iconify-icon icon="mdi:radio-tower"></iconify-icon></span></div>
+          </div>
+          <div class="ova-carrusel__slide ova-carrusel__lamina ova-carrusel__lamina--naranja">
+            <span class="ova-carrusel__num" aria-hidden="true">03</span>
+            <div class="ova-carrusel__texto">
+              <h4><strong>Productividad con inteligencia artificial</strong></h4>
+              <p>En servicios corporativos, un programa puede reunir un agente de IA para correos en el área comercial, otro para informes en finanzas y un tercero para programar reuniones en dirección. Coordinarlos permite compartir lecciones, estandarizar la interfaz y garantizar una experiencia de usuario consistente.</p>
+            </div>
+            <div class="ova-carrusel__arte" aria-hidden="true"><span class="ova-carrusel__anillo"></span><span class="ova-carrusel__disco"><iconify-icon icon="mdi:robot-outline"></iconify-icon></span></div>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal>El <strong>portafolio</strong> es otra cosa: tiene una mirada más estratégica. En él pueden convivir proyectos y programas que no tienen relación directa entre sí, pero que compiten por los mismos recursos y contribuyen de distintas formas a los objetivos de la organización. Una empresa puede tener al mismo tiempo iniciativas de expansión comercial, de cumplimiento normativo, de eficiencia operativa y de desarrollo tecnológico. No todas pueden recibir el mismo dinero ni tener la misma prioridad. La gestión del portafolio permite ver el conjunto y decidir qué tiene más sentido estratégico, qué sigue y qué se aplaza o se cancela.</p>
+
+      <!-- DETENIDA · rótulo «Figura» del Word (consulta: el catálogo de ucentral no lo reconoce; el parecido es «Figura pendiente»).
+           El Word pide al agente crear la infografía a partir de un boceto (imagen incrustada en el Word) y no trae leyenda.
+           No se dibuja: va la pieza «Figura pendiente» del catálogo con la descripción que da el Word. Cuando llegue la figura,
+           esta caja se cambia por la imagen. -->
+      <div class="ova-pendiente" data-reveal>
+        <div class="ova-pendiente__marco"><iconify-icon icon="mdi:image-outline"></iconify-icon></div>
+        <span class="ova-pendiente__tag">Figura pendiente</span>
+        <p class="ova-pendiente__desc">Tres niveles apilados, del más estratégico al más operativo, con un ícono por nivel: maletín con gráfico para portafolio, grupo de personas para programa y portapapeles con marca de verificación para proyecto.</p>
+      </div>
+
+      <p data-reveal>Proyecto, programa y portafolio representan, entonces, niveles diferentes de gestión: el proyecto se enfoca en un resultado específico; el programa coordina iniciativas relacionadas para obtener beneficios adicionales; y el portafolio permite tomar decisiones sobre el conjunto de inversiones que la organización decide impulsar (PMI, 2021). Entender estas diferencias es clave para que los esfuerzos no se dispersen y los recursos se asignen según las prioridades reales.</p>
+
+      <!-- Relacionar (catálogo) · instrucción del Word; el desorden de la segunda columna y las letras los pone el componente -->
+      <h3 class="ova-rotulo" data-reveal><strong>Póngase a prueba: tres niveles de gestión</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Relacione cada nivel con la situación que lo describe.</p>
+      <div class="ova-empar" data-reveal
+           data-ova-acierto="¡Bien! Distingue el resultado específico del proyecto, los beneficios conjuntos del programa y la decisión estratégica sobre el conjunto del portafolio."
+           data-ova-error="Revise qué caracteriza a cada nivel: un resultado único y temporal; iniciativas relacionadas que se coordinan; o un conjunto de inversiones que compiten por recursos.">
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="A"><strong>Proyecto</strong></button>
+          <button class="ova-empar__item" data-ova-match="B"><strong>Programa</strong></button>
+          <button class="ova-empar__item" data-ova-match="C"><strong>Portafolio</strong></button>
+        </div>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="C">El comité directivo decide qué iniciativas de expansión, cumplimiento y eficiencia se financian este año y cuáles se aplazan.</button>
+          <button class="ova-empar__item" data-ova-match="A">Una cooperativa implementa en ocho meses un nuevo sistema para automatizar la nómina.</button>
+          <button class="ova-empar__item" data-ova-match="B">Una empresa coordina tres iniciativas de digitalización que comparten proveedores y buscan mejorar la experiencia del cliente.</button>
+        </div>
+      </div>
+
+      <section class="uc-seccion" id="tema{{NUM}}-3" data-reveal>
+        <h2 class="uc-seccion__titulo">3.3. Creación de valor y alineación estratégica</h2>
+      </section>
+
+      <p data-reveal>Un proyecto solo tiene sentido si lo que entrega responde a una necesidad real de la organización. Puede estar impecablemente planeado, cumplir el cronograma al día y ajustarse al presupuesto, pero si sus resultados no tienen relación con las prioridades del negocio, hay que preguntarse si realmente valió la pena. Esta mirada ha cobrado fuerza porque obliga a ir más allá del cumplimiento de actividades y a concentrarse en el valor que se espera obtener.</p>
+      <p data-reveal>El PMI (2021) pone la entrega de valor en el centro de la gestión de proyectos. Y ese valor no siempre es financiero: puede ser mejor servicio, reducción de riesgos, eficiencia operativa, cumplimiento regulatorio, innovación o una mejor experiencia para clientes y usuarios.</p>
+
+      <!-- Tarjetas con foto y descripción (catálogo) · «Tarjeta N» no se muestra.
+           DETENIDAS LAS TRES FOTOS: el Word pide al agente «generar una imagen de acuerdo con el texto» y no han llegado;
+           no se inventan. Cada tarjeta lleva el hueco de imagen del catálogo (.ova-pendiente) hasta que llegue su foto. -->
+      <h3 class="ova-rotulo" data-reveal><strong>El valor no siempre se mide en ventas</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--foto" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-pendiente">
+            <div class="ova-pendiente__marco"><iconify-icon icon="mdi:image-outline"></iconify-icon></div>
+            <span class="ova-pendiente__tag">Imagen pendiente</span>
+          </div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Cumplimiento y riesgo</strong></h4>
+            <p>Un banco que implementa un modelo de riesgo bajo Basilea III no va a facturar más por eso; su valor está en cumplir con el regulador y evitar sanciones o pérdidas inesperadas.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-pendiente">
+            <div class="ova-pendiente__marco"><iconify-icon icon="mdi:image-outline"></iconify-icon></div>
+            <span class="ova-pendiente__tag">Imagen pendiente</span>
+          </div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Impacto social y reputación</strong></h4>
+            <p>Una empresa de telecomunicaciones que instala antenas en el Huila no solo gana suscriptores: reduce la brecha digital en zonas rurales, con un valor reputacional que trasciende lo financiero.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-pendiente">
+            <div class="ova-pendiente__marco"><iconify-icon icon="mdi:image-outline"></iconify-icon></div>
+            <span class="ova-pendiente__tag">Imagen pendiente</span>
+          </div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Capacidad liberada</strong></h4>
+            <p>Un agente de IA que automatiza tareas repetitivas no vende nada directamente, pero si libera el 30 % del tiempo de los colaboradores, ese tiempo se convierte en capacidad para actividades estratégicas.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La estrategia, entonces, es la brújula. Si una organización quiere ser más eficiente, impulsa proyectos de automatización y simplificación. Si quiere crecer en nuevos mercados, aparecen iniciativas de desarrollo de productos y servicios para esos segmentos. Si su prioridad es el cumplimiento, los proyectos se orientan a cerrar brechas regulatorias. El desafío está en que esa relación entre el proyecto y lo que la organización busca sea clara para todos los involucrados.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Error frecuente»: el color lo pone el título. Icono de la Nota del Word:
+           señal de alto. EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--error">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-octagon-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Error frecuente</strong></h4>
+            <p>El error consiste en <strong>mantener vivo un proyecto solo porque ya empezó</strong>, porque hay presupuesto asignado o porque «siempre se ha hecho así», aunque las condiciones hayan cambiado. Ocurre porque cancelar se percibe como fracaso cuando hay equipos trabajando y presupuestos comprometidos. Su consecuencia es que la organización sigue invirtiendo en iniciativas que ya no aportan el valor esperado. Se previene revisando la alineación estratégica durante todo el desarrollo y teniendo la disciplina para ajustar, aplazar o incluso cancelar. Es la única forma de que los proyectos sean motores de transformación y no simples ejercicios de cumplimiento burocrático.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Con esto queda claro qué es un proyecto, en qué nivel de gestión se ubica y cómo se juzga su valor. Falta una decisión práctica: con qué estándares y enfoques se va a gestionar, que es el objeto del tema siguiente.</p>
+
+      <!-- Pregunta (catálogo) · instrucción del Word -->
+      <h3 class="ova-rotulo" data-reveal><strong>Compruebe su comprensión: fundamentos de la dirección de proyectos</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione la respuesta correcta.</p>
+      <div class="ova-quiz" data-reveal>
+        <p class="ova-quiz__contexto">Un proyecto de modernización de la intranet de una universidad se entregó a tiempo y dentro del presupuesto. Seis meses después, casi nadie la usa, porque la prioridad institucional había pasado a ser la atención virtual a estudiantes.</p>
+        <h3 class="ova-quiz__question">¿Qué explica mejor el bajo valor obtenido?</h3>
+        <div class="ova-quiz__opts">
+          <button class="ova-quiz__opt" data-correct="false"><strong>A.</strong> Un error en la estimación del cronograma.</button>
+          <button class="ova-quiz__opt" data-correct="false"><strong>B.</strong> La falta de un enfoque ágil durante el desarrollo.</button>
+          <button class="ova-quiz__opt" data-correct="true"><strong>C.</strong> La pérdida de alineación entre el proyecto y las prioridades estratégicas, que no se revisó durante su desarrollo.</button>
+          <button class="ova-quiz__opt" data-correct="false"><strong>D.</strong> Que debió gestionarse como portafolio y no como proyecto.</button>
+        </div>
+        <div class="ova-quiz__feedback"
+             data-correct="¡Correcto! Cumplir plazo y presupuesto no garantiza valor. La alineación estratégica debe revisarse durante todo el proyecto, con disposición para ajustar, aplazar o cancelar."
+             data-wrong="El caso no muestra fallas de cronograma ni de enfoque. El problema es que el proyecto siguió adelante aunque ya no respondía a lo que la organización priorizaba."></div>
+      </div>

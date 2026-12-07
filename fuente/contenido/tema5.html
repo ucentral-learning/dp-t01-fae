@@ -1,0 +1,224 @@
+      <!-- Banner del tema (D9): el curso trae solo la foto; el marco lo dibuja la piel (.uc-banner-tema).
+           Cuando llegue la foto del tema, quite el comentario:
+      <figure class="uc-banner-tema" data-reveal>
+        <img src="assets/img/curso/banner-tema-{{NUM}}.webp" alt="" />
+      </figure>
+      -->
+
+      <header class="ova-screen__head" data-reveal>
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Definición inicial del proyecto</h1>
+      </header>
+
+      <!-- Bloque destacado - fondo oscuro (catálogo) · sin título en el Word; icono de la nota: diana con flecha -->
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:bullseye-arrow"></iconify-icon></span>
+          <div>
+            <p>El propósito de este tema es que usted <strong>realice la definición inicial de un proyecto</strong>: identificar la oportunidad con información, delimitar un alcance preliminar, formular objetivos SMART y revisar su viabilidad antes de comprometer recursos.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Antes de entrar en cronogramas, presupuestos o herramientas de seguimiento, es necesario tener claridad sobre qué proyecto se quiere desarrollar y por qué vale la pena hacerlo. En ocasiones las iniciativas comienzan directamente con una solución: «se necesita una nueva plataforma», «hay que automatizar este proceso» o «es necesario abrir una nueva sede». El riesgo está en avanzar hacia el cómo sin haber entendido qué se quiere resolver. Una plataforma es una posible solución; el problema podría estar realmente en los tiempos de respuesta, la calidad de la información o la forma como está diseñado el proceso.</p>
+
+      <p data-reveal>La definición inicial busca darle forma a esa primera idea sin pretender tener todavía todo el proyecto resuelto. También es el momento de contrastar expectativas con la realidad: una buena idea puede no ser viable por restricciones financieras, técnicas, legales, operativas o de tiempo.</p>
+
+      <!-- Video (catálogo) DETENIDO: el Word dice «Vincular video: Pendiente». Va la pieza pendiente con la leyenda
+           literal; cuando llegue el enlace se cambia por la pieza Video (piezas/video.html) con el llamado del Word:
+           «Haga clic en el botón para reproducir el video.» -->
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-pendiente">
+          <div class="ova-pendiente__marco"><iconify-icon icon="mdi:play-box-outline"></iconify-icon></div>
+          <span class="ova-pendiente__tag">Video pendiente</span>
+        </div>
+        <figcaption class="ova-figura__leyenda">De la necesidad a la definición inicial del proyecto: un caso paso a paso.</figcaption>
+      </figure>
+
+      <section class="uc-seccion" id="tema{{NUM}}-1">
+        <h2 class="uc-seccion__titulo" data-reveal>5.1. Identificación de la oportunidad</h2>
+
+        <p data-reveal>Los proyectos no deberían comenzar por la solución, aunque en la práctica esto ocurre con bastante frecuencia. Aparecen propuestas como implementar un <em>software</em>, automatizar un proceso o desarrollar un nuevo producto, y rápidamente se comienza a discutir costos y tiempos. Antes de llegar allí es necesario entender qué está pasando: el origen puede estar en un problema que afecta los resultados, una necesidad que no está siendo atendida o una oportunidad que la organización podría aprovechar. Es común encontrar casos donde se invirtió en tecnología sin resolver el problema de fondo, y el resultado fue una solución costosa que no mejoró nada.</p>
+
+        <p data-reveal>Identificar la oportunidad implica mirar la situación con información: indicadores, costos, tiempos, reprocesos, reclamos, cambios regulatorios, comportamiento de los clientes o nuevas condiciones del mercado. No es necesario tener todavía la solución definitiva; se necesita una explicación suficientemente clara de qué se quiere cambiar y por qué es importante para la organización. Como el PMI (2021) vincula los proyectos con la generación de valor, esta primera lectura también debería permitir reconocer qué beneficio podría obtenerse si la situación es atendida.</p>
+
+        <!-- Slider de pasos (catálogo) · sin «Imagen sugerida:» en el Word: los pasos van sin imagen. «Paso N:» y
+             «Operación:» son rótulos de campo; el número lo pone el componente. -->
+        <h3 class="ova-rotulo" data-reveal><strong>Ruta para identificar una oportunidad de proyecto</strong></h3>
+        <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+        <div class="ova-tabs ova-tabs--pasos" data-reveal>
+          <p class="ova-tabs__situacion"><strong>Situación:</strong> Una empresa recibe cada vez más reclamos por demoras en la atención y alguien propone comprar una nueva plataforma.</p>
+          <div class="ova-tabs__marco">
+            <div class="ova-tabs__nav">
+              <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Situación actual</span></button>
+              <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Evidencia</span></button>
+              <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Necesidad, problema u oportunidad</span></button>
+              <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Situación esperada</span></button>
+            </div>
+            <div class="ova-tabs__panels">
+              <div class="ova-tabs__panel is-active">
+                <div class="ova-tabs__media">
+                  <div>
+                    <h4><strong>Situación actual</strong></h4>
+                    <p>Comprenda cómo están hoy: describa el contexto, los procesos, los resultados y las condiciones actuales. En el caso, ¿cuánto tarda hoy la atención y en qué puntos del proceso se acumula la demora?</p>
+                  </div>
+                </div>
+              </div>
+              <div class="ova-tabs__panel">
+                <div class="ova-tabs__media">
+                  <div>
+                    <h4><strong>Evidencia</strong></h4>
+                    <p>Revise datos e información relevante: indicadores, reportes, reclamos, costos y tendencias. Las causas podrían estar en el diseño del proceso, la distribución de las cargas de trabajo o la calidad de la información, y no necesariamente en la tecnología.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="ova-tabs__panel">
+                <div class="ova-tabs__media">
+                  <div>
+                    <h4><strong>Necesidad, problema u oportunidad</strong></h4>
+                    <p>Defina qué se quiere cambiar o aprovechar, a partir de la diferencia entre la situación actual y la esperada.</p>
+                    <p class="ova-tabs__operacion">Necesidad = situación esperada − situación actual</p>
+                  </div>
+                </div>
+              </div>
+              <div class="ova-tabs__panel">
+                <div class="ova-tabs__media">
+                  <div>
+                    <h4><strong>Situación esperada</strong></h4>
+                    <p>Visualice el estado futuro deseado: los resultados y beneficios que se quieren lograr con el proyecto. Solo entonces tiene sentido discutir si la plataforma es la mejor alternativa.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__pie">
+              <span class="ova-tabs__cuenta" aria-live="polite"></span>
+              <div class="ova-tabs__flechas">
+                <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+                <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p data-reveal>La regla que resume este subtema es sencilla: no se parte de la solución, se parte de la realidad. Una buena oportunidad se basa en evidencia y genera valor para la organización; solo cuando está clara tiene sentido ponerle límites al proyecto.</p>
+      </section>
+
+      <section class="uc-seccion" id="tema{{NUM}}-2">
+        <h2 class="uc-seccion__titulo" data-reveal>5.2. Alcance preliminar y objetivos SMART</h2>
+
+        <p data-reveal>Cuando la oportunidad comienza a estar clara, es necesario poner algunos límites al proyecto. El <strong>alcance preliminar</strong> ayuda a establecer qué se espera abordar y, de igual manera, qué asuntos no harán parte de la iniciativa. Todavía no se construye un alcance detallado, pero sí es necesario evitar que el proyecto termine intentando resolver todos los problemas relacionados con una misma situación. Si se encuentran dificultades en un proceso comercial, por ejemplo, puede decidirse intervenir la gestión de solicitudes y los tiempos de respuesta sin que esto implique rediseñar toda la estrategia comercial. Esta primera delimitación facilita después la estimación de recursos, tiempos y capacidades necesarias.</p>
+
+        <p data-reveal>Los objetivos permiten expresar de manera concreta el cambio que se espera conseguir. Para formularlos puede utilizarse el criterio SMART.</p>
+
+        <p data-reveal>Un objetivo <strong>específico</strong> dice con precisión qué se quiere modificar; uno <strong>medible</strong> permite comprobar después si el cambio ocurrió; uno <strong>alcanzable</strong> es realista con las capacidades y recursos disponibles; uno <strong>relevante</strong> aporta a la necesidad identificada y a las prioridades de la organización; y uno <strong>temporal</strong> establece en qué plazo se espera el resultado. La Tabla 4 muestra la diferencia en un caso concreto.</p>
+
+        <!-- Tabla simple (catálogo) -->
+        <figure class="ova-apa-tabla" data-reveal>
+          <figcaption>
+            <span class="ova-apa-tabla__num"><strong>Tabla 4</strong></span>
+            <span class="ova-apa-tabla__titulo">Diferencia entre una intención, una actividad y un objetivo SMART</span>
+          </figcaption>
+          <div class="ova-tabla"><table>
+            <thead><tr><th>Formulación</th><th>Ejemplo</th><th>¿Por qué?</th></tr></thead>
+            <tbody>
+              <tr><td>Intención general</td><td>«Mejorar el proceso de atención».</td><td>No dice qué se modificará ni cómo saber si se logró.</td></tr>
+              <tr><td>Actividad</td><td>«Implementar una plataforma de atención».</td><td>Describe lo que puede hacerse, no el resultado que se busca.</td></tr>
+              <tr><td>Objetivo SMART</td><td>«Reducir en un 20 % el tiempo promedio de respuesta durante los seis meses siguientes a la implementación».</td><td>Permite saber qué se quiere modificar y comprobar después si realmente ocurrió.</td></tr>
+            </tbody>
+          </table></div>
+          <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia.</p>
+        </figure>
+
+        <p data-reveal>El error más frecuente es confundir el objetivo con las actividades. Implementar una plataforma, realizar una capacitación o contratar un proveedor describe lo que puede hacerse; reducir tiempos, aumentar capacidad o disminuir errores expresa el resultado que se busca alcanzar.</p>
+
+        <!-- Bloque destacado - fondo de color (catálogo) · icono de la nota: mano con lápiz. El título no es uno de
+             los cinco del catálogo y la nota no pide color: va el tono «para reflexionar» (decisión por confirmar). -->
+        <div class="ova-destacados ova-destacados--color" data-reveal>
+          <div class="ova-destacado ova-destacado--reflexion">
+            <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:lead-pencil"></iconify-icon></span>
+            <div>
+              <h4 class="ova-destacado__titulo">Póngase a prueba</h4>
+              <p>Tome el proyecto de su reto de apertura y escriba un objetivo SMART para él. Luego revíselo con tres preguntas: ¿dice qué cambiará y no qué se hará?, ¿tiene una cifra y un plazo?, ¿podría alguien ajeno al proyecto comprobar si se cumplió? Si alguna respuesta es negativa, reescríbalo. Esta práctica es formativa y no forma parte de ninguna actividad calificada.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="uc-seccion" id="tema{{NUM}}-3">
+        <h2 class="uc-seccion__titulo" data-reveal>5.3. Análisis de viabilidad</h2>
+
+        <p data-reveal>Una iniciativa puede responder a una necesidad real y tener objetivos bien formulados; sin embargo, eso no determina que pueda desarrollarse bajo las condiciones actuales. El análisis de viabilidad permite hacer una revisión inicial antes de comprometer recursos importantes. No pretende construir todavía todos los estudios técnicos y financieros: busca identificar tempranamente las condiciones que podrían impedir el desarrollo del proyecto o modificar de manera importante la propuesta inicial. Inicialmente pueden revisarse cuatro dimensiones:</p>
+
+        <!-- Tarjetas que giran (catálogo) · sin «Etiqueta:» en el Word -->
+        <h3 class="ova-rotulo" data-reveal><strong>Cuatro dimensiones de la viabilidad</strong></h3>
+        <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada una de las tarjetas para conocer su contenido.</p>
+        <div class="ova-giros" data-reveal>
+          <button type="button" class="ova-giro" aria-pressed="false">
+            <span class="ova-giro__cara ova-giro__frente">
+              <span class="ova-giro__num">01</span>
+              <span class="ova-giro__titulo">Técnica</span>
+              <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+            </span>
+            <span class="ova-giro__cara ova-giro__dorso">
+              <span class="ova-giro__etiqueta">Responde a</span>
+              <span class="ova-giro__pregunta">¿Tenemos o podemos conseguir las capacidades necesarias?</span>
+              <span class="ova-giro__texto">Revisa si existe la capacidad técnica —conocimiento, tecnología, infraestructura— para desarrollar el proyecto.</span>
+            </span>
+          </button>
+          <button type="button" class="ova-giro" aria-pressed="false">
+            <span class="ova-giro__cara ova-giro__frente">
+              <span class="ova-giro__num">02</span>
+              <span class="ova-giro__titulo">Financiera</span>
+              <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+            </span>
+            <span class="ova-giro__cara ova-giro__dorso">
+              <span class="ova-giro__etiqueta">Responde a</span>
+              <span class="ova-giro__pregunta">¿La inversión tiene sentido frente a los beneficios esperados?</span>
+              <span class="ova-giro__texto">Compara la inversión requerida con los beneficios que se esperan obtener.</span>
+            </span>
+          </button>
+          <button type="button" class="ova-giro" aria-pressed="false">
+            <span class="ova-giro__cara ova-giro__frente">
+              <span class="ova-giro__num">03</span>
+              <span class="ova-giro__titulo">Legal y regulatoria</span>
+              <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+            </span>
+            <span class="ova-giro__cara ova-giro__dorso">
+              <span class="ova-giro__etiqueta">Responde a</span>
+              <span class="ova-giro__pregunta">¿Existen condiciones o restricciones que debemos cumplir?</span>
+              <span class="ova-giro__texto">Identifica normas, permisos o restricciones que podrían limitar la implementación.</span>
+            </span>
+          </button>
+          <button type="button" class="ova-giro" aria-pressed="false">
+            <span class="ova-giro__cara ova-giro__frente">
+              <span class="ova-giro__num">04</span>
+              <span class="ova-giro__titulo">Operativa</span>
+              <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+            </span>
+            <span class="ova-giro__cara ova-giro__dorso">
+              <span class="ova-giro__etiqueta">Responde a</span>
+              <span class="ova-giro__pregunta">¿La organización podrá implementar y utilizar el resultado?</span>
+              <span class="ova-giro__texto">Verifica si existen condiciones para poner en marcha y sostener el resultado una vez entregado.</span>
+            </span>
+          </button>
+        </div>
+
+        <p data-reveal>Según la naturaleza de la iniciativa, también puede ser necesario considerar factores ambientales, sociales o de mercado.</p>
+
+        <p data-reveal>La viabilidad no es un sí o un no. Una solución puede ser técnicamente posible, pero demasiado costosa; otra puede ser financieramente atractiva y encontrar una restricción normativa; o el proyecto puede ser viable, pero necesitar ejecutarse por etapas para ajustarse a la capacidad financiera o tecnológica disponible.</p>
+
+        <p data-reveal>La información obtenida permite decidir con mejores argumentos si conviene <strong>avanzar, ajustar la iniciativa o reconsiderarla</strong> antes de realizar inversiones mayores. Con esa decisión se completa la definición inicial; ordene ahora sus pasos.</p>
+
+        <!-- Ordenar (catálogo) · el Word trae los pasos en su orden correcto (data-ova-order); el desorden y el número
+             de cada posición los pone el componente -->
+        <h3 class="ova-rotulo" data-reveal><strong>Compruebe su comprensión: la definición inicial del proyecto</strong></h3>
+        <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Ordene los elementos y después seleccione «Verificar orden».</p>
+        <ul class="ova-orden" data-reveal>
+          <li class="ova-orden__item" data-ova-order="3"><span class="ova-orden__num">1</span> Formular objetivos SMART.</li>
+          <li class="ova-orden__item" data-ova-order="1"><span class="ova-orden__num">2</span> Identificar la necesidad, problema u oportunidad con información.</li>
+          <li class="ova-orden__item" data-ova-order="5"><span class="ova-orden__num">3</span> Decidir si se avanza, se ajusta o se reconsidera la iniciativa.</li>
+          <li class="ova-orden__item" data-ova-order="2"><span class="ova-orden__num">4</span> Delimitar el alcance preliminar.</li>
+          <li class="ova-orden__item" data-ova-order="4"><span class="ova-orden__num">5</span> Revisar la viabilidad técnica, financiera, legal-regulatoria y operativa.</li>
+        </ul>
+        <button class="ova-btn ova-btn--primary" data-ova-orden-check><iconify-icon icon="mdi:check-bold"></iconify-icon> Verificar orden</button>
+      </section>

@@ -1,0 +1,41 @@
+<!-- PORTADA · Universidad Central (UCEN-002): la del diseñador en la plantilla 0.3_M. Su CSS está en
+     skin.css (.uc-portada). Todo el texto es literal de la sección «Portada» del DI: el número del
+     trayecto en la pastilla, el título (en dos líneas con .uc-portada__title-2 si es largo), el subtítulo
+     en la línea del filete verde y la frase destacada. Sin conteos de lecciones ni de actividades. -->
+<section class="uc-portada">
+  <div class="uc-portada__top">
+    <div class="uc-portada__logo"><img src="assets/img/logos/uc-logo-portada.png" alt="Universidad Central" width="720" height="99" /></div>
+    <p class="uc-portada__meta"><span>Trayecto 1</span></p>
+  </div>
+
+  <div class="uc-portada__escena">
+    <div class="uc-portada__texto">
+      <h1 class="uc-portada__title" lang="es">Fundamentos y <span class="uc-portada__title-2">alineación estratégica</span></h1>
+
+      <div class="uc-portada__info">
+        <p class="uc-portada__sub">Dirección de Proyectos</p>
+
+        <!-- Frase destacada: solo si el DI la trae (si no, quite el párrafo). -->
+        <p class="uc-portada__frase">Un proyecto vale por lo que aporta: empieza por entender la necesidad real y por reunir al equipo capaz de responder a ella.</p>
+
+        <div class="uc-portada__acciones">
+          <a class="uc-portada__cta" href="temario.html"><span class="uc-portada__cta-ico" aria-hidden="true"><iconify-icon icon="mdi:arrow-right"></iconify-icon></span>Ver el contenido</a>
+          <!-- El botón de descarga sale solo si el curso trae su PDF (course.pdf en ova.config.js). -->
+          <a class="uc-portada__descarga" href="{{PDF}}" download title="Descargar el PDF del curso" aria-label="Descargar el PDF del curso" data-ova-pdf-btn><iconify-icon icon="mdi:download"></iconify-icon></a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="uc-portada__figura" aria-hidden="true">
+      <span class="uc-portada__flor"></span>
+      <!-- PENDIENTE · foto provisional: la de muestra del diseñador (la de plantilla-base; licencia por
+           confirmar). El DI pide generar la imagen de la portada («un equipo de proyecto diverso reunido
+           frente a un tablero con objetivos y un mapa de ruta»); cuando llegue, reemplaza
+           assets/img/curso/portada.webp (vertical, 1100 × 1262 px). Ese párrafo del Word es una
+           instrucción, no texto del curso. -->
+      <div class="uc-portada__foto"><img src="assets/img/curso/portada.webp" alt="" /></div>
+      <span class="uc-portada__punto uc-portada__punto--naranja"></span>
+      <span class="uc-portada__punto uc-portada__punto--blanco"></span>
+    </figure>
+  </div>
+</section>

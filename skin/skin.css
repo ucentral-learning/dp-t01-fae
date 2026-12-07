@@ -1,0 +1,683 @@
+/* =========================================================
+   Capa de marca · Universidad Central
+   ---------------------------------------------------------
+   Se carga DESPUÉS de core.css y del catálogo. Solo ajusta lo que
+   distingue a Universidad Central; el motor no se toca. Guía: ../INSTITUCION.md
+   Piel escrita limpia (UCEN-001): cada regla la usa la semilla, el
+   catálogo de la institución o un curso. Prefijo propio: uc-.
+   ========================================================= */
+
+/* --- Poppins, servida desde el curso (D16) ----------------------------------
+   Los WOFF2 del kit HTML del cliente viajan en fuente/assets/fonts/ (la semilla
+   los siembra) con su licencia OFL.txt. Sin local() ni Google Fonts: el curso se
+   lee igual sin red. Pesos: 400 y su cursiva, 500 y su cursiva (las instrucciones, UCEN-002), 600 y 700. */
+@font-face { font-family: 'Poppins'; font-weight: 400; font-style: normal; font-display: swap; src: url('../fonts/poppins-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-style: italic; font-display: swap; src: url('../fonts/poppins-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-style: normal; font-display: swap; src: url('../fonts/poppins-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-style: italic; font-display: swap; src: url('../fonts/poppins-500-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-style: normal; font-display: swap; src: url('../fonts/poppins-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/poppins-700-normal.woff2') format('woff2'); }
+
+body { font-family: var(--font-body); }
+h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
+
+/* --- Logo (D14): el PNG blanco del cliente, sin la caja blanca que el motor pone
+   a los logos a color. Blanco sobre el azul del menú; en la versión «Clara» el menú
+   es blanco y el logo va sobre un bloque azul. Contraído y en celular, la flor sola. */
+.ova-brand-logo--desktop { background: none; padding: 0; max-width: 200px; }
+.ova-brand-logo--mobile  { background: none; padding: 0; }
+[data-version="clara"] .ova-brand-logo { background: var(--c-azul); padding: 10px 14px; border-radius: 12px; }
+[data-version="clara"][data-sidebar-collapsed="true"] .ova-brand-logo--mobile { padding: 6px; }
+
+/* --- Tokens del catálogo (catalogo.css): la negrilla del banner oscuro en coral suave (6,71:1 sobre el
+   azul marino; con el azul de información quedaba azul sobre azul), el bloque de la cita tipo 3 y las
+   cadenas del bloque de código. --- */
+:root {
+  --ova-banner-realce: var(--c-coral-suave);
+  /* El realce del catálogo (número o paso activo, hilos, franjas, cifras sobre oscuro): el motor lo espera
+     claro, con el azul del menú encima; sin él cae al azul medio y el número activo quedaba en 2,10:1. En
+     la marca, el coral destaca: coral suave, 6,71:1 con el azul del menú. */
+  --ova-realce: var(--c-coral-suave);
+  --ova-cita-bloque: var(--c-coral);   /* el bloque de la cita tipo 3, en naranja (solo gráfico) */
+  --ova-codigo-cadena: var(--c-vinotinto);   /* las cadenas del bloque de código: vinotinto, 6,9:1 (el naranja no lleva texto pequeño) */
+  /* Las piezas de fondo claro, sobre crema (guía de color: paneles y llamados); el código y las fichas,
+     en blanco con su filete. */
+  --ova-destacado-suave: var(--bg-muted);
+  --ova-descargable-fondo: var(--bg-muted);
+  --ova-recurso-fondo: var(--bg-muted);
+  --ova-banner-claro: var(--bg-muted);
+  --ova-codigo-fondo: var(--bg-surface);
+  --ova-ficha: var(--bg-surface);   /* la lámina del Slide con retrato y el fondo de las fichas: blanco con filete */
+  --ova-cita-luz: var(--c-coral-suave);   /* las comillas de las citas oscuras: coral suave (6,71:1) en lugar del azul (2,10:1) */
+}
+
+/* =========================================================
+   MARCO DE PANTALLA · las clases de catalogo.json → marco, que usan la
+   semilla y la plantilla-base: sección, título, subtítulos, bloque y la
+   descripción del «cuándo usarlo».
+   ========================================================= */
+.uc-seccion {
+  margin: 72px 0 32px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-c);
+  scroll-margin-top: calc(var(--topbar-h) + 18px);
+}
+.uc-seccion--variante { border-top-color: var(--c-coral); }
+.uc-seccion__titulo {
+  margin: 0 0 10px; padding-left: 16px; border-left: 6px solid var(--c-coral);   /* guía: sección con barra naranja */
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  line-height: 1.25;
+  color: var(--text-head);
+}
+.uc-titulo--variante { margin-top: 56px; }
+.uc-seccion__titulo + .uc-bloque,
+.uc-seccion__titulo + .uc-cat-desc,
+.uc-seccion__titulo + :is(.ova-figura, .ova-foto-ancha, .ova-ilustracion, .ova-episodio, .ova-pendiente, .ova-ventana, .ova-cifra, .ova-indicador, .ova-callout, .ova-eval-intro, .ova-etiqueta) { margin-top: 28px; }
+
+.uc-bloque > :first-child { margin-top: 0; }
+.uc-bloque > :last-child { margin-bottom: 0; }
+.uc-bloque + .uc-bloque { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--border-c); }
+
+.uc-sub { color: var(--c-verde); line-height: 1.25; }   /* guía: subtítulo en verde */
+.uc-sub--1 { color: var(--text-head); }
+.ova-rotulo { color: var(--c-verde); }
+.uc-sub--1 { font-weight: 700; font-size: clamp(1.2rem, 2vw, 1.4rem); margin: 44px 0 18px; }
+.uc-sub--2 { font-weight: 600; font-size: 1.15rem; margin: 34px 0 14px; }
+.uc-sub--3 { font-weight: 600; font-size: 1.02rem; margin: 26px 0 12px; }
+.uc-sub--4 {
+  font-weight: 600; font-size: .8rem; margin: 22px 0 10px;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.uc-sub + * { margin-top: 0; }
+.uc-sub__nota { font-weight: 400; font-size: .74em; letter-spacing: 0; text-transform: none; color: var(--text-mut); }
+.uc-cat-desc { margin: 0 0 22px; max-width: 68ch; color: var(--text-mut); font-size: .98rem; line-height: 1.65; }
+
+/* --- Títulos de pantalla de la plantilla-base (catalogo.json → temas): el remate en naranja (título de
+   más de 24 px: 3,87:1, guía de color); lo que acompaña, sin peso. --- */
+.uc-suave { font-weight: 400; color: var(--text-mut); }
+.uc-destacado { color: var(--c-coral); }
+
+/* --- Contenido de la unidad: la lista que el motor escribe en {{TEMARIO}} (un .ova-bloque por
+   tema, con sus secciones como filas que llevan a cada una). El motor no la viste. Tarjeta
+   blanca con el filo coral; el título del tema en azul marino; las secciones en dos columnas
+   cuando hay ancho; la flecha de cada fila aparece al pasar. --- */
+.ova-bloque {
+  padding: 22px 26px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-c);
+  border-left: 6px solid var(--c-coral);
+  border-radius: 0 18px 0 18px;
+}
+.ova-bloque + .ova-bloque { margin-top: 14px; }
+.ova-bloque__tag {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  font-weight: 700; font-size: 1.05rem; line-height: 1.3; color: var(--c-azul); text-decoration: none;
+}
+.ova-bloque__tag iconify-icon { font-size: 1.15rem; }
+.ova-bloque ol { margin: 0; padding: 0; list-style: none; column-gap: 32px; }
+.ova-bloque li { break-inside: avoid; font-size: .95rem; }
+.ova-fila {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-left: -8px; padding: 6px 10px 6px 8px;
+  border-radius: 8px; color: var(--text-pri); text-decoration: none;
+}
+.ova-bloque li .n--icono { color: var(--c-azul); }
+.ova-bloque li .n--icono iconify-icon { font-size: 1.1rem; vertical-align: -.18em; }
+.ova-fila__ir { margin-left: auto; color: var(--c-azul); opacity: 0; transition: opacity .16s ease; }
+.ova-bloque__tag .ova-fila__ir { margin-left: 2px; }
+.ova-fila:is(:hover, :focus-visible) { background: var(--bg-muted); color: var(--text-head); }
+:is(.ova-fila, a.ova-bloque__tag):is(:hover, :focus-visible) .ova-fila__ir { opacity: 1; }
+:is(.ova-fila, a.ova-bloque__tag):focus-visible { outline: 2px solid var(--c-azul); outline-offset: 2px; border-radius: 8px; }
+@media (hover: none) { .ova-fila__ir { opacity: .5; } }
+@media (min-width: 900px) { .ova-bloque ol { column-count: 2; } }
+
+/* --- Referencias (semilla): una por párrafo, con sangría francesa (APA); una URL larga
+   parte donde haga falta. --- */
+.uc-referencias p { margin: 0 0 14px; padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
+
+/* --- Créditos: la pantalla que cierra la unidad, después de Referencias (semilla). Cargo y
+   persona en una rejilla, cada cargo con el filete coral; el pie con el © y la versión. El
+   cargo va como lo escribe el Word: sin mayúsculas forzadas. --- */
+.uc-creditos {
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--bg-surface);
+  border-top: 6px solid var(--c-coral);
+  border-radius: 0 18px 0 18px;
+}
+.uc-creditos__unidad { margin: 0 0 24px; font-weight: 700; font-size: 1.12rem; line-height: 1.3; color: var(--text-head); }
+.uc-creditos__roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px 28px; margin: 0; }
+.uc-creditos__rol { padding-left: 14px; border-left: 3px solid var(--c-coral); }
+.uc-creditos__rol dt { margin: 0 0 4px; font-size: .88rem; font-weight: 600; line-height: 1.5; color: var(--c-verde); }
+.uc-creditos__rol dd { margin: 0; color: var(--text-head); }
+.uc-creditos__pie {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border-c);
+  font-size: .88rem; color: var(--text-mut);
+}
+
+/* --- Menú lateral (guía de color): la etiqueta del trayecto y el círculo de una pantalla visitada, en
+   verde lima sobre el azul (5,3:1; la cifra, en azul); la pantalla actual, con el círculo blanco y la
+   cifra en azul. En la versión «Clara», visitada en verde con la cifra en blanco y actual en azul. --- */
+.ova-sidebar__course-tag { color: var(--c-lima); }
+[data-version="clara"] .ova-sidebar__course-tag { color: var(--c-verde); }
+.ova-sidebar__menu-item.is-done .num { color: var(--c-azul); background: var(--c-lima); border-color: transparent; }
+.ova-sidebar__menu-item.is-done .num iconify-icon { color: var(--c-azul); }
+[data-version="clara"] .ova-sidebar__menu-item.is-done .num { color: #fff; background: var(--c-verde); border-color: transparent; }
+[data-version="clara"] .ova-sidebar__menu-item.is-done .num iconify-icon { color: #fff; }
+.ova-sidebar__menu-item.is-active .num,
+.ova-sidebar__menu-item.is-active.is-done .num { background: #fff; color: var(--c-azul); border-color: transparent; box-shadow: none; }
+.ova-sidebar__menu-item.is-active .num iconify-icon { color: var(--c-azul); }
+[data-version="clara"] .ova-sidebar__menu-item.is-active .num,
+[data-version="clara"] .ova-sidebar__menu-item.is-active.is-done .num { background: var(--c-azul); color: #fff; }
+[data-version="clara"] .ova-sidebar__menu-item.is-active .num iconify-icon { color: #fff; }
+/* Las secciones del menú (nivel 2): el motor atenúa el nombre (opacidad .82) y su número (.6), y sobre
+   el azul del menú quedaban en 4,29:1 y 2,90:1 («Clara»: 2,97:1 el número). Sin atenuar pasan de 4,5:1;
+   la jerarquía la dan la sangría, el filete y el tamaño (la misma solución que en otra institución de la RED). Lo halló la muestra de T3,
+   el primer curso de Universidad Central con secciones en el menú. */
+.ova-sidebar__menu-item[data-nivel="2"] .title,
+.ova-sidebar__menu-item .num--sub { opacity: 1; }
+/* Las secciones de una pantalla estructural (la Introducción) no llevan número: el título ocupa toda la
+   fila y se alinea con el de su pantalla (sin esto caía en la columna de 32 px del número y se partía
+   palabra por palabra; diagramador, T8). */
+.ova-sidebar__menu-item[data-tipo="seccion"]:not(:has(.num)) { grid-template-columns: 1fr; padding-left: 29px; }
+
+/* --- «Siguiente»: el motor pinta la palabra con --c-acento sobre el fondo del menú (azul sobre
+   azul); va en naranja claro, y en la versión «Clara», en azul. La flecha, blanca en un círculo
+   naranja (gráfico: 3,87:1). Eyebrow de pantalla: el filete naranja. --- */
+.ova-screen-nav__btn--next small { color: var(--c-coral-suave); }
+[data-version="clara"] .ova-screen-nav__btn--next small { color: var(--c-azul); }
+.ova-screen-nav__btn--next .ico { background: var(--c-coral); color: #fff; border-radius: 50%; }
+.ova-screen__eyebrow::before { height: 3px; background: var(--c-coral); }
+/* En celular las dos columnas encogen (con Poppins, «Siguiente» se salía hasta 24 px a 390 px) y la
+   flecha pasa encima del texto, para que el nombre de la pantalla no se parta dentro de la palabra. */
+@media (max-width: 600px) {
+  .ova-screen-nav { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .ova-screen-nav__btn { min-width: 0; gap: 10px; padding: 14px; }
+  .ova-screen-nav__btn > :not(.ico) { min-width: 0; overflow-wrap: break-word; }
+  .ova-screen-nav__btn--prev { flex-direction: column; align-items: flex-start; }
+  .ova-screen-nav__btn--next { flex-direction: column-reverse; align-items: flex-end; }
+  .ova-screen-nav__btn .ico { width: 34px; height: 34px; }
+}
+
+/* =========================================================
+   PORTADA · UCEN-002 (2026-12-06): la del diseñador en la plantilla 0.3_M que el cliente envió con
+   el pedido de rediseño. Azul a pantalla completa con la flor de marca de agua, el logo blanco sin
+   bloque, la pastilla del trayecto, el filete naranja sobre el título, el subtítulo con filete verde
+   lima, la frase en lavanda, el botón píldora blanco y la foto vertical en forma de hoja (esquinas
+   opuestas) con su marco crema y dos círculos. La clara de UCEN-001 vive en instituciones/diplomados.
+   Fuera, por decisión (D7, D9): las pastillas «lecciones» y «actividades» (sin fuente en el DI) y el
+   naranja al pasar por el botón (texto de 17 px sobre naranja): pasa a crema.
+   ========================================================= */
+.uc-portada {
+  --uc-pt-max: 1200px;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100dvh;
+  padding: clamp(18px, 3vh, 32px) clamp(20px, 4vw, 56px);
+  color: #fff;
+  background-color: var(--c-azul);
+  background-image: radial-gradient(ellipse 45% 75% at 62% 55%, #183A8E 0%, var(--c-azul) 58%, var(--c-azul-hondo) 100%);
+}
+.uc-portada__top {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  width: 100%; max-width: var(--uc-pt-max); margin: 0 auto;
+}
+.uc-portada__logo img { display: block; width: min(300px, 64vw); height: auto; }
+.uc-portada__meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 0; }
+.uc-portada__meta span {
+  padding: 6px 14px; border-radius: 999px; font-size: .8125rem; font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, .38); background: rgba(255, 255, 255, .06);
+}
+.uc-portada__escena {
+  flex: 1; min-height: 0; width: 100%; max-width: var(--uc-pt-max); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: clamp(32px, 5vw, 96px); padding: clamp(12px, 3vh, 32px) 0 clamp(4px, 2vh, 20px);
+}
+.uc-portada__texto { position: relative; z-index: 2; justify-self: start; width: 100%; max-width: 600px; }
+.uc-portada__title {
+  margin: 0; font-weight: 700; line-height: 1; letter-spacing: -.03em; color: #fff; hyphens: manual; text-wrap: balance;
+  font-size: clamp(2.4rem, min(5vw, 8.6vh), 4.8rem);
+}
+.uc-portada__title::before {
+  content: ''; display: block; width: 64px; height: 6px; margin: 0 0 clamp(14px, 2.4vh, 22px); border-radius: 3px; background: var(--c-coral);
+}
+.uc-portada__title-2 { display: block; }
+.uc-portada__info { max-width: 44ch; margin-top: clamp(20px, 4vh, 36px); }
+.uc-portada__sub {
+  margin: 0; padding-left: 16px; border-left: 4px solid var(--c-lima);
+  font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 600; line-height: 1.25; color: var(--c-crema);
+}
+.uc-portada__frase { margin: clamp(12px, 2vh, 18px) 0 0; font-size: .975rem; line-height: 1.6; color: var(--c-lavanda); }
+.uc-portada__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: clamp(18px, 3vh, 28px); }
+.uc-portada__cta {
+  display: inline-flex; align-items: center; gap: 14px; min-height: 54px; padding: 7px 26px 7px 7px; border-radius: 999px;
+  background: #fff; color: var(--c-azul); font-weight: 600; font-size: 1.0625rem; text-decoration: none;
+  transition: background-color .2s, transform .1s;
+}
+.uc-portada__cta-ico {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--c-azul); color: #fff; font-size: 1.25rem; transition: background-color .2s, transform .2s;
+}
+.uc-portada__cta:is(:hover, :focus-visible) { background: var(--c-crema); color: var(--c-azul); }
+.uc-portada__cta:is(:hover, :focus-visible) .uc-portada__cta-ico { background: var(--c-coral); transform: translateX(3px); }
+.uc-portada__cta:active { transform: scale(.97); }
+.uc-portada__descarga {
+  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; font-size: 1.35rem;
+  border: 1.5px solid rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .06); color: #fff; text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.uc-portada__descarga:is(:hover, :focus-visible) { background: #fff; color: var(--c-azul); }
+.uc-portada :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.uc-portada__figura {
+  --uc-pt-r: clamp(72px, 13vh, 150px);
+  position: relative; z-index: 1; isolation: isolate; justify-self: end;
+  width: min(42vw, calc(66vh * .82), 520px); aspect-ratio: .82; margin: 0 clamp(20px, 3vw, 48px) 0 0;
+}
+/* La flor completa del cliente (máscara blanca) pintada tono sobre tono, centrada en la foto. */
+.uc-portada__flor {
+  position: absolute; z-index: -1; left: 50%; top: 50%; width: 250%; aspect-ratio: 640 / 634; translate: -50% -50%;
+  background: #0A1E58; pointer-events: none;
+  -webkit-mask: url('../img/logos/uc-flor-completa.png') no-repeat center / contain;
+  mask: url('../img/logos/uc-flor-completa.png') no-repeat center / contain;
+}
+.uc-portada__figura::before {
+  content: ''; position: absolute; inset: 0; translate: -18px 18px;
+  border: 2px solid rgba(249, 243, 230, .38); border-radius: 0 var(--uc-pt-r) 0 var(--uc-pt-r);
+}
+.uc-portada__foto {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  border-radius: 0 var(--uc-pt-r) 0 var(--uc-pt-r); background: var(--c-azul-hondo);
+}
+.uc-portada__foto img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 45% 35%; }
+.uc-portada__punto { position: absolute; border-radius: 50%; aspect-ratio: 1; pointer-events: none; }
+.uc-portada__punto--naranja {
+  width: clamp(64px, 11vh, 112px); right: calc(clamp(64px, 11vh, 112px) / -2.4); top: 10%;
+  background: linear-gradient(200deg, var(--c-coral) 38%, rgba(249, 243, 230, .85) 100%);
+}
+.uc-portada__punto--blanco { width: clamp(40px, 7vh, 68px); left: calc(clamp(40px, 7vh, 68px) / -2); bottom: 16%; background: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .uc-portada__figura { animation: uc-pt-foto .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .uc-portada__texto { animation: uc-pt-sube .8s .15s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes uc-pt-foto { from { opacity: 0; transform: translateX(28px); } }
+@keyframes uc-pt-sube { from { opacity: 0; transform: translateY(18px); } }
+/* En celular: el texto arriba y la foto debajo, a la derecha, con el alto que quede. */
+@media (max-width: 700px) {
+  .uc-portada { padding: 16px 20px 20px; }
+  .uc-portada__top { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .uc-portada__logo img { width: min(250px, 64vw); }
+  .uc-portada__meta { justify-content: flex-start; }
+  .uc-portada__meta span { padding: 4px 10px; font-size: .75rem; }
+  .uc-portada__escena { display: flex; flex-direction: column; align-items: stretch; gap: clamp(14px, 2.4vh, 22px); padding: clamp(14px, 2.6vh, 24px) 0 0; }
+  .uc-portada__texto { max-width: none; }
+  .uc-portada__title { font-size: clamp(1.9rem, min(9vw, 6vh), 2.8rem); }
+  .uc-portada__title::before { width: 48px; height: 5px; margin-bottom: 10px; }
+  .uc-portada__info { margin-top: clamp(10px, 2vh, 16px); }
+  .uc-portada__sub { padding-left: 12px; font-size: clamp(1.1rem, 2.6vh, 1.4rem); }
+  .uc-portada__frase { font-size: .9rem; }
+  .uc-portada__acciones { margin-top: clamp(10px, 2vh, 18px); }
+  .uc-portada__figura {
+    --uc-pt-r: clamp(56px, 9vh, 110px);
+    flex: 1 1 0; min-height: 200px; width: min(100% - 40px, 440px); aspect-ratio: auto; align-self: flex-end; margin-right: 22px;
+  }
+  .uc-portada__figura::before { translate: -10px 10px; }
+  .uc-portada__foto { position: absolute; inset: 0; }
+  .uc-portada__flor { width: 220%; }
+  .uc-portada__punto--naranja { width: clamp(48px, 8vh, 84px); right: -20px; }
+  .uc-portada__punto--blanco { width: clamp(30px, 5vh, 48px); left: -16px; }
+}
+
+/* =========================================================
+   PIEZAS DEL TEMA · UCEN-001: nacieron en la muestra de T3 y vistieron la plantilla-base en
+   T5 a T7; las siete familias están en activa.
+   ========================================================= */
+
+/* --- Banner de tema (D9): el curso trae solo la foto; la piel dibuja el marco del diseñador
+   (BNN/): el medio círculo azul con la flor, dos pastillas blancas en diagonal, la pastilla
+   verde lima y el círculo naranja con su punto. Medidas en cqw: el marco escala con el ancho. --- */
+.uc-banner-tema {
+  position: relative; overflow: hidden; container-type: inline-size;
+  aspect-ratio: 1920 / 400; min-height: 150px; margin: 0 0 40px;
+  border-radius: 0 28px 0 28px; background: var(--c-azul);
+}
+.uc-banner-tema img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.uc-banner-tema::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(circle at 95.5cqw 76%, #fff 0 1.6cqw, transparent calc(1.6cqw + 1px)),
+    radial-gradient(circle at 92cqw 62%, var(--c-coral) 0 3.6cqw, transparent calc(3.6cqw + 1px)),
+    url('../img/logos/uc-logo-flor.png') 1cqw 50% / 18cqw auto no-repeat,
+    radial-gradient(circle at 5cqw 50%, var(--c-azul) 0 21cqw, transparent calc(21cqw + 1px));
+  background-blend-mode: normal, normal, soft-light, normal;
+}
+.uc-banner-tema::after {
+  content: ''; position: absolute; z-index: 2; left: 23cqw; top: 52%;
+  width: 10cqw; height: 2.4cqw; border-radius: 99px; background: #fff; transform: rotate(-38deg);
+  box-shadow: 12.2cqw 20.1cqw 0 #fff, 48.4cqw 25.9cqw 0 .6cqw var(--c-lima);
+}
+@media (max-width: 600px) { .uc-banner-tema { aspect-ratio: 2 / 1; border-radius: 0 20px 0 20px; } }
+
+/* --- Pausas didácticas (D10): la pieza propia «Pausa didáctica» (piezas/pausas.html, catalogo.json →
+   entradas), un destacado con el ícono en círculo del cliente (la versión sin rótulo, en
+   assets/img/pausas/ del curso, que siembra la semilla) y el tipo de pausa como texto del Word. --- */
+:is(.uc-pausa, .ova-callout--reflexion).ova-callout {
+  grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: center; margin: 32px 0;
+  padding: 22px 28px; background: var(--bg-muted); color: var(--text-pri);
+  border: 0; border-radius: 0 24px 0 24px;   /* sobre crema, como los llamados de la guía (UCEN-002 D8) */
+}
+:is(.uc-pausa, .ova-callout--reflexion) .ova-callout__ico { width: 96px; height: 83px; border-radius: 0; box-shadow: none; background: center / contain no-repeat; }
+.uc-pausa--dato-curioso .ova-callout__ico         { background-image: url('../img/pausas/uc-pausa-dato-curioso.png'); }
+.uc-pausa--idea-clave .ova-callout__ico           { background-image: url('../img/pausas/uc-pausa-idea-clave.png'); }
+.uc-pausa--importante .ova-callout__ico           { background-image: url('../img/pausas/uc-pausa-importante.png'); }
+:is(.uc-pausa--para-reflexionar, .ova-callout--reflexion) .ova-callout__ico { background-image: url('../img/pausas/uc-pausa-para-reflexionar.png'); }
+.uc-pausa--pregunta-orientadora .ova-callout__ico { background-image: url('../img/pausas/uc-pausa-pregunta-orientadora.png'); }
+.uc-pausa--ejemplo .ova-callout__ico              { background-image: url('../img/pausas/uc-pausa-ejemplo.png'); }
+:is(.uc-pausa, .ova-callout--reflexion) .ova-callout__tag { margin: 0 0 4px; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--c-azul); }
+:is(.uc-pausa, .ova-callout--reflexion) p { margin: 0; }
+/* «Para reflexionar» de actividades (pieza del catálogo, D10): el mismo destacado, con el ícono del cliente
+   en lugar del de iconify. */
+.ova-callout--reflexion .ova-callout__ico iconify-icon { display: none; }
+/* Varias pausas seguidas (la pieza propia «Pausa didáctica», catalogo.json → entradas): una debajo de otra. */
+.uc-pausas { display: grid; gap: 20px; margin: 28px 0; }
+.uc-pausas > .uc-pausa.ova-callout { margin: 0; }
+@media (max-width: 600px) {
+  :is(.uc-pausa, .ova-callout--reflexion).ova-callout { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 18px; }
+  :is(.uc-pausa, .ova-callout--reflexion) .ova-callout__ico { width: 64px; height: 56px; }
+}
+@media (max-width: 480px) {
+  /* En celular, el ícono arriba y el texto a todo el ancho (al lado quedaba en 48 px y el texto en 256). */
+  :is(.uc-pausa, .ova-callout--reflexion).ova-callout { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+  :is(.uc-pausa, .ova-callout--reflexion) .ova-callout__ico { width: 72px; height: 62px; }
+}
+
+/* --- Rótulo de componente dentro de una sección: el mismo aire antes de cualquier pieza (diagramador,
+   T3: 28, 24 o 12 px según la pieza). --- */
+.uc-seccion .ova-rotulo { margin: 28px 0 0; }
+.uc-seccion .ova-rotulo + * { margin-top: 18px; }
+
+/* =========================================================
+   TEXTO Y ÉNFASIS · la familia activa (UCEN-001 T5): las piezas del catálogo con la familia gráfica
+   (esquinas opuestas; con filo a la izquierda, rectas a ese lado) y el aire parejo que pidió el
+   diagramador. El fondo blanco de las piezas claras va en los tokens de arriba.
+   ========================================================= */
+.ova-destacado { border-radius: 0 18px 0 18px; }
+.ova-destacado.ova-destacado--sin-icono,
+.ova-descargable:not(.ova-descargable--imagen) {
+  border-radius: 0 18px 18px 0;
+  border-top: 1px solid var(--border-c); border-right: 1px solid var(--border-c); border-bottom: 1px solid var(--border-c);
+}
+.ova-descargable.ova-descargable--imagen { border-radius: 0 22px 0 22px; }
+.ova-banner--claro { border: 1px solid var(--border-c); }
+:is(.ova-recurso, .ova-banner, .ova-cita--tipo1, .ova-cita--tipo2, .ova-vs__card, .ova-codigo, .ova-tabla) { border-radius: 0 22px 0 22px; }
+/* La cita tipo 1 sube su comilla 26 px sobre la caja: más aire con el rótulo de arriba. */
+.ova-cita--tipo1 { margin-top: 36px; }
+/* El número de la lista con icono y el de los pasos con tarjetas: el motor lo atenúa al 46 % (2,75:1 y
+   2,81:1); en verde, 5,5:1. Las instrucciones («Haga clic…»), en cursiva 500 vinotinto (guía de color). */
+.ova-llamado { color: var(--c-vinotinto); font-style: italic; font-weight: 500; }
+.ova-numerada--icono .ova-numerada__num,
+.ova-escena__num { color: var(--c-info); }
+/* Lo mismo antes de cualquier pieza: tras el llamado «Haga clic…», 22 px; la pieza no suma su margen
+   inferior antes de «Cómo va en el Word» (manda el del botón). */
+.uc-seccion .ova-llamado + * { margin-top: 22px; }
+.uc-bloque > :has(+ .ova-catalogo__acciones) { margin-bottom: 0; }
+.uc-bloque > .ova-cita--tipo1:has(+ .ova-catalogo__acciones) { margin-bottom: 28px; }
+
+/* =========================================================
+   INTERACTIVOS Y PASOS · familias activas desde UCEN-001 T6.
+   ========================================================= */
+/* Slide con fondo: el motor lo pinta con --grad-brand, que es una imagen, y el texto blanco no tiene un
+   color de fondo debajo (la medida daba 1,08:1). Va el azul del menú liso, con dos círculos tono sobre
+   tono de textura, y las cinco láminas que pide la nota del Word en la gama de la marca: blanco a 4,5:1
+   o más en todas (vinotinto 6,9; verde 5,5; azul 14,4; gris del texto 7,1; morado 15,6). El anillo y su
+   punto, en naranja claro; el disco, sin sombra. */
+.ova-carrusel--fondo .ova-carrusel__slide {
+  background: var(--c-deep);
+  --ova-textura:
+    radial-gradient(circle at 0 100%, rgba(255, 255, 255, .07) 0 190px, transparent 191px),
+    radial-gradient(circle at 58% 0, rgba(255, 255, 255, .05) 0 96px, transparent 97px);
+}
+.ova-carrusel--fondo .ova-carrusel__lamina--naranja { background: var(--c-vinotinto); --ova-icono: var(--c-vinotinto); }
+.ova-carrusel--fondo .ova-carrusel__lamina--verde { background: var(--c-verde); --ova-icono: var(--c-verde); }
+.ova-carrusel--fondo .ova-carrusel__lamina--azul { background: var(--c-azul); --ova-icono: var(--c-azul); }
+.ova-carrusel--fondo .ova-carrusel__lamina--gris { background: var(--text-mut); --ova-icono: var(--text-mut); }
+.ova-carrusel--fondo .ova-carrusel__lamina--ocre { background: var(--c-morado); --ova-icono: var(--c-morado); }
+.ova-carrusel--fondo .ova-carrusel__anillo { border-color: var(--c-coral-suave); opacity: 1; }
+.ova-carrusel--fondo .ova-carrusel__anillo::after { background: var(--c-coral-suave); }
+.ova-carrusel--fondo .ova-carrusel__disco { box-shadow: none; }
+/* Las piezas de medios, interactivos y pasos con la familia gráfica (diagramador, T6): esquinas opuestas
+   (con filo a la izquierda, rectas a ese lado), planas, sin sombra. El marco del video lleva su radio en
+   un estilo en línea del catálogo: queda con el del motor. */
+:is(.ova-episodio, .ova-galeria__item, .ova-tabs, .ova-modal__dialog, .ova-hitos__texto, .ova-hitos__imagen img,
+    .ova-cronograma, .ova-cronologia, .ova-foto-ancha img, .ova-ilustracion, .ova-pendiente,
+    .ova-carrusel__slide, .ova-escena, .ova-tabs--vertical .ova-tabs__panels) { border-radius: 0 22px 0 22px; }
+.ova-carrusel--fondo .ova-carrusel__slide { border-radius: 0 28px 0 28px; }
+.ova-episodio__portada { border-radius: 0 18px 0 18px; }
+:is(.ova-tabs__btn, .ova-tabs__icono, .ova-tabs__figura) { border-radius: 0 12px 0 12px; }
+:is(.ova-cronologia__panel, .ova-tabs__operacion) { border-radius: 0 14px 14px 0; }
+:is(.ova-episodio, .ova-galeria__item, .ova-escena, .ova-tabs--pasos, .ova-hitos__texto, .ova-hitos__imagen img,
+    .ova-cronograma, .ova-cronologia, .ova-carrusel__retrato-fondo) { box-shadow: none; }
+.ova-escena { border: 1px solid var(--border-c); }
+.ova-ruta--iconos .ova-ruta__num { box-shadow: 0 0 0 6px var(--bg-app); }
+.ova-carrusel--slide:not(.ova-carrusel--fondo) .ova-carrusel__slide { border-color: var(--border-c); }
+/* El pódcast sin foto: el azul marino liso (el motor trae un degradado del acento). */
+.ova-episodio { --ova-episodio-portada: var(--c-azul); }
+/* La línea de tiempo tipo 1: el eje en azul marino liso; la ruta con iconos, el mismo hilo azul tenue. */
+.ova-hitos::before { background: var(--c-azul); }
+.ova-ruta--iconos { --ova-ruta-tenue: color-mix(in srgb, var(--c-azul) 22%, transparent); }
+/* Acordeón numerado: el número y las cabeceras con esquinas opuestas; cerrada, en blanco con filete. */
+.ova-acordeon--numerado .ova-acordeon__num { border-radius: 0 8px 0 8px; }
+.ova-acordeon--numerado .ova-acordeon__item:not(.is-open) .ova-acordeon__head {
+  border-radius: 0 14px 0 14px; background: var(--bg-surface); border: 1px solid var(--border-c);
+}
+.ova-acordeon--numerado .ova-acordeon__item.is-open .ova-acordeon__head { border-radius: 0 14px 0 0; }
+.ova-acordeon--numerado .ova-acordeon__item.is-open .ova-acordeon__body { border-radius: 0 0 0 14px; }
+
+/* =========================================================
+   INFOGRAFÍAS · familia activa desde UCEN-001 T7. Las versiones que declara catalogo.json → versiones.
+   ========================================================= */
+/* Puntos interactivos: el punto en azul marino con un aro blanco que lo separa de la foto y el pulso en
+   coral; abierto, verde con la cifra en blanco (guía: seleccionado). El globo, en el azul del menú en las dos versiones,
+   con el título en coral suave. */
+.ova-hotspot__dot { box-shadow: 0 0 0 3px #fff; }
+.ova-hotspot__pulse { background: var(--c-coral); }
+.ova-hotspot:hover .ova-hotspot__dot, .ova-hotspot.is-open .ova-hotspot__dot { background: var(--c-verde); color: #fff; box-shadow: 0 0 0 3px #fff; }
+.ova-hotspot__tooltip { background: var(--c-deep); color: #fff; box-shadow: var(--shadow-md); border-radius: 0 14px 0 14px; }
+.ova-hotspot__tooltip strong { color: var(--c-coral-suave); }
+
+/* Cifras destacadas. Claras: la franja coral lisa (el filo de los destacados). Oscuras: el azul del menú
+   liso con el realce en coral suave (6,71:1) y, en la tarjeta, un cuarto de círculo azul marino en la
+   esquina; planas, sin sombra. */
+.ova-cifra--clara::before { background: var(--c-coral); }
+.ova-indicador--claro::before { width: 6px; background: var(--c-coral); }
+.ova-indicador--claro .ova-indicador__etiqueta { color: var(--c-verde); }
+.ova-cifra--oscura, .ova-indicador--oscuro { --ova-realce: var(--c-coral-suave); box-shadow: none; }
+.ova-cifra--oscura { --ova-cifra-fondo: radial-gradient(circle at 100% 0, var(--c-azul-hondo) 0 132px, transparent 133px), var(--c-deep); }
+.ova-indicador--oscuro { --ova-indicador-fondo: var(--c-deep); }
+:is(.ova-cifra, .ova-indicador) { border-radius: 0 22px 0 22px; }
+
+/* Proceso escalonado (escalera y en fila): los peldaños suben del azul claro al azul medio (mezcla del azul) y al azul
+   marino, y la cima, la meta, en coral suave con la cifra en el azul del menú; el sol, en el azul del
+   menú. En fila, el filete del primer paso a 3:1 (azul marino al 55 %). */
+.ova-ciclo--escalonado, .ova-escalones {
+  --ova-escalon-2: color-mix(in srgb, var(--c-azul) 62%, #fff);
+  --ova-escalon-4: var(--c-coral-suave);
+  --ova-escalon-tinta-4: var(--c-deep);
+  --ova-escalon-pila-4: #FBE7DF;
+  --ova-escalon-borde-1: color-mix(in srgb, var(--c-azul) 55%, #fff);
+}
+.ova-escalones__paso:nth-child(4) .ova-escalones__titulo { border-top-color: var(--c-deep); }
+.ova-ciclo__sol { stroke: var(--c-deep); }
+.ova-escalones__sol { color: var(--c-deep); }
+
+/* Antes y después: la línea sin resplandor, con un filete blanco que la separa de la foto, y el control
+   que se arrastra en naranja con las flechas en blanco (gráfico); el pie de la figura, con aire. */
+.ova-beforeafter__handle { box-shadow: 0 0 0 1px #fff; }
+.ova-beforeafter__handle::after { background: var(--c-coral); color: #fff; box-shadow: 0 0 0 3px #fff; }
+.ova-beforeafter + p { margin-top: 14px; }
+
+/* =========================================================
+   TARJETAS, INFOGRAFÍAS Y ACTIVIDADES · la familia gráfica (diagramador, T7): esquinas opuestas
+   (con filo a la izquierda, rectas a ese lado), planas, sin sombra; el frente de las tarjetas que giran,
+   liso; al pasar, la tarjeta no gana sombra y su franja es coral.
+   ========================================================= */
+:is(.ova-tarjetas:not(.ova-tarjetas--centradas, .ova-tarjetas--conectadas) > .ova-tarjeta, .ova-tarjetas--conectadas,
+    .ova-mosaico__tarjeta, .ova-giro, .ova-giro__cara, .ova-hotspots, .ova-beforeafter, .ova-checklist) { border-radius: 0 22px 0 22px; }
+:is(.ova-hotspots__img, .ova-checklist__item, .ova-orden__item, .ova-dnd__bank, .ova-dnd__zone, .ova-dnd__item) { border-radius: 0 14px 0 14px; }
+.ova-indicador--claro { border-radius: 0 22px 22px 0; }
+.ova-ciclo__paso { border-radius: 0 14px 14px 0; }
+:is(.ova-tarjeta, .ova-mosaico__tarjeta, .ova-giro__cara, .ova-cifra--clara, .ova-indicador--claro, .ova-ciclo__paso, .ova-quiz) { box-shadow: none; }
+.ova-giros { --ova-hondo: var(--c-deep); }
+.ova-tarjetas:not(.ova-tarjetas--conectadas) > .ova-tarjeta:hover { box-shadow: none; }
+.ova-tarjetas:not(.ova-tarjetas--conectadas) > .ova-tarjeta::before { background: var(--c-coral); }
+/* Fichas sobre blanco: los puntos vacíos de la cifra clara y el círculo del icono de las tarjetas eran
+   blancos sobre la tarjeta blanca (la ficha del catálogo va en blanco en esta piel). */
+.ova-cifra--clara { --ova-ficha: var(--border-c); }
+.ova-tarjetas:not(.ova-tarjetas--conectadas, .ova-tarjetas--centradas) .ova-tarjeta__avatar--icono {
+  background: var(--bg-muted); border-radius: 0 14px 0 14px;
+}
+
+/* --- Tarjetas con icono centrado (Tarjetas/ del diseñador y kit HTML): bloques de color con
+   esquinas opuestas, el icono en un arco, dos medias lunas verde lima y un círculo. Texto blanco:
+   6,9:1 sobre el vinotinto, 14,4:1 sobre el azul y 15,6:1 sobre el morado. El diseñador pinta la primera
+   en naranja; con texto de menos de 24 px manda su guía (UCEN-002 D9) y va en vinotinto. --- */
+.ova-tarjetas--centradas > .ova-tarjeta {
+  position: relative; padding-top: 0; color: #fff;
+  background: var(--c-vinotinto); border: 0; border-radius: 0 32px 0 32px; box-shadow: none;
+}
+.ova-tarjetas--centradas > .ova-tarjeta:nth-child(3n+2) { background: var(--c-azul); }
+.ova-tarjetas--centradas > .ova-tarjeta:nth-child(3n) { background: var(--c-morado); }
+/* (con :not(--conectadas), como la regla del catálogo que anima un filete arriba al pasar: aquí no va) */
+.ova-tarjetas--centradas:not(.ova-tarjetas--conectadas) > .ova-tarjeta::before {
+  content: ''; position: absolute; inset: 18px auto auto 16px; width: 30px; height: 15px; transform: none; transition: none;
+  border-radius: 0 0 30px 30px; background: var(--c-lima); box-shadow: 0 22px 0 var(--c-lima);
+}
+.ova-tarjetas--centradas > .ova-tarjeta::after {
+  content: ''; position: absolute; top: 38%; right: -26px; width: 64px; height: 64px; border-radius: 50%; background: #F9F3E6;
+}
+.ova-tarjetas--centradas > .ova-tarjeta:nth-child(3n+2)::after { background: var(--c-coral); }
+.ova-tarjetas--centradas .ova-tarjeta__avatar {
+  width: 56%; height: auto; aspect-ratio: 1 / 1.05; border-radius: 0 0 999px 999px;
+  background: var(--c-azul); color: #fff; font-size: 3rem;
+}
+.ova-tarjetas--centradas > .ova-tarjeta:nth-child(3n+2) .ova-tarjeta__avatar { background: #fff; color: var(--c-azul); }
+/* Al pasar, el catálogo pinta el icono en azul (en la tarjeta azul se perdería): el arco conserva su color. */
+.ova-tarjetas--centradas:not(.ova-tarjetas--conectadas) > .ova-tarjeta:hover .ova-tarjeta__avatar:not(.ova-tarjeta__avatar--foto) { background: var(--c-azul); color: #fff; }
+.ova-tarjetas--centradas:not(.ova-tarjetas--conectadas) > .ova-tarjeta:nth-child(3n+2):hover .ova-tarjeta__avatar:not(.ova-tarjeta__avatar--foto) { background: #fff; color: var(--c-azul); }
+.ova-tarjetas--centradas .ova-tarjeta__cuerpo { position: relative; z-index: 1; }
+.ova-tarjetas--centradas .ova-tarjeta__cuerpo h4 { color: #fff; font-size: 1.2rem; }
+.ova-tarjetas--centradas .ova-tarjeta__cuerpo p { color: #fff; }
+/* El rol bajo el nombre (las tarjetas con foto): blanco, como el texto (en el gris del motor quedaba en 1,4:1). */
+.ova-tarjetas--centradas .ova-tarjeta__rol { color: #fff; font-weight: 500; }
+@media (max-width: 600px) {
+  .ova-tarjetas--centradas .ova-tarjeta__avatar { width: 34%; aspect-ratio: 1 / .8; font-size: 2.2rem; }
+  /* el círculo del borde, a la altura del arco: más abajo tapaba el texto */
+  .ova-tarjetas--centradas > .ova-tarjeta::after { top: 18px; }
+}
+
+/* --- Listado de pasos vertical (kit HTML): el número en un círculo azul, la tarjeta con el filo
+   coral y esquinas opuestas; el hilo entre pasos, azul tenue. --- */
+.ova-stepper--lista .ova-step__num { background: var(--c-azul); border-color: var(--c-azul); }
+.ova-stepper--lista .ova-step__num span { color: #fff; -webkit-text-fill-color: #fff; }
+.ova-stepper--lista .ova-step:hover .ova-step__num { background: var(--c-verde); border-color: var(--c-verde); }
+.ova-stepper--lista .ova-step:not(:last-child)::before { background: color-mix(in srgb, var(--c-azul) 22%, transparent); }
+.ova-stepper--lista .ova-step__card { border-left: 4px solid var(--c-coral); border-radius: 0 20px 20px 0; }
+
+/* --- Acordeón: esquinas opuestas; abierto, el filo coral; la flecha en un círculo que se vuelve
+   azul al abrir. --- */
+.ova-acordeon__item { border-radius: 0 20px 0 20px; }
+.ova-acordeon:not(.ova-acordeon--numerado) .ova-acordeon__item.is-open { border-color: var(--border-c); box-shadow: inset 4px 0 0 var(--c-coral), var(--shadow-sm); }
+.ova-acordeon__chev {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg-muted); color: var(--c-azul);
+}
+.ova-acordeon__item.is-open .ova-acordeon__chev { background: var(--c-azul); color: #fff; }
+
+/* --- Evaluación: la presentación en una tarjeta blanca de esquinas opuestas con el filo naranja
+   (solo gráfico: el texto sigue en azul); la barra de avance en coral; las opciones
+   con esquinas opuestas y la letra en azul al pasar. --- */
+.ova-eval-intro__tarjeta {
+  --ova-eval-intro-fondo: var(--bg-surface);
+  border: 1px solid var(--border-c); border-radius: 0 36px 0 36px; box-shadow: inset 0 8px 0 var(--c-coral);
+}
+.ova-evalquiz:is([data-color], :not([data-color])) .ova-evalquiz__progress-fill { background: var(--c-coral); }
+/* La tarjeta de la pregunta, como la presentación: esquinas opuestas y el filo naranja; Relacionar, igual. */
+.ova-quiz { border-radius: 0 36px 0 36px; }
+.ova-quiz::before { height: 6px; background: var(--c-coral); }
+.ova-empar__item { border-radius: 0 14px 0 14px; }
+.ova-quiz__opt { border-radius: 0 14px 0 14px; }
+.ova-quiz__opt-letter { border-radius: 0 10px 0 10px; }
+
+/* =========================================================
+   ESTADOS DE BOTÓN · guía de color (UCEN-002): normal blanco, cursor azul, seleccionado o visitado
+   verde, inactivo gris. Sin sombra (la piel es plana). Los estados no dependen solo del color: la
+   opción elegida lleva además su marca o su borde.
+   ========================================================= */
+.ova-btn--outline, .ova-btn--ghost { background: #fff; color: var(--c-azul); border: 1px solid var(--border-c); }
+:is(.ova-btn--outline, .ova-btn--ghost, .ova-btn--primary):is(:hover, :focus-visible) { background: var(--c-azul); color: #fff; border-color: var(--c-azul); }
+.ova-btn:is(:disabled, [aria-disabled="true"]) { background: var(--c-inactivo); color: #fff; border-color: transparent; opacity: 1; }
+.ova-tabs__btn.is-active { background: var(--c-verde); color: #fff; box-shadow: none; }
+.ova-tabs__btn:not(.is-active):hover { background: var(--c-azul); color: #fff; }
+.ova-empar__item.is-selected { border-color: var(--c-verde); background: color-mix(in srgb, var(--c-verde) 10%, #fff); }
+.ova-quiz__opt.is-selected { border-color: var(--c-verde); }
+.ova-quiz__opt.is-selected .ova-quiz__opt-letter { background: var(--c-verde); color: #fff; border-color: var(--c-verde); }
+
+/* --- Tabla con nota y fuente: aire arriba y abajo. Sin esto el párrafo que sigue quedaba a 0 px de la
+   tabla (lo halló el demo dp-t01-fae, el primer curso de Universidad Central con tablas entre párrafos). --- */
+:is(.ova-screen, .uc-seccion) > .ova-apa-tabla { margin-block: 40px; }
+
+/* =========================================================
+   CARÁTULA DEL VIDEO · pieza propia (pedido del cliente, 2026-12-07; UCEN-002 D13). Va encima del
+   video incrustado, dentro de .ova-video__frame, y se quita al hacer clic: así un video externo
+   (Vimeo, YouTube) abre con la marca y no con la carátula de su plataforma. Azul con la flor de
+   marca de agua, el logo, el tema, el título del video (su leyenda en el Word), la invitación a
+   reproducir, el botón naranja (gráfico) y la plataforma de origen. Con una foto del curso, en
+   style="--uc-video-foto: url(…)", la foto va detrás del degradado. Solo se muestra si skin.js
+   cargó (html.uc-js): sin él, el video queda a la vista. Medidas en cqw: escala con el ancho.
+   ========================================================= */
+.uc-video-portada { display: none; }
+.ova-video__frame:has(.uc-video-portada) { container-type: inline-size; }
+.uc-js .uc-video-portada {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1.4cqw;
+  width: 100%; padding: 6cqw 32cqw 8.5cqw 7.5cqw; border: 0; cursor: pointer; text-align: left; color: #fff;
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at 100% 0, var(--c-lima) 0 10cqw, transparent calc(10cqw + 1px)),
+    radial-gradient(circle at 0 100%, var(--c-coral) 0 7cqw, transparent calc(7cqw + 1px)),
+    linear-gradient(90deg, var(--c-azul-hondo) 0%, rgba(13, 37, 102, .92) 48%, rgba(13, 37, 102, .55) 100%),
+    var(--uc-video-foto, linear-gradient(var(--c-azul), var(--c-azul))) center / cover no-repeat,
+    var(--c-azul);
+}
+.uc-video-portada__flor {
+  position: absolute; z-index: 0; right: -14cqw; top: 50%; width: 70cqw; aspect-ratio: 640 / 634; translate: 0 -50%;
+  background: rgba(255, 255, 255, .05); pointer-events: none;
+  -webkit-mask: url('../img/logos/uc-flor-completa.png') no-repeat center / contain;
+  mask: url('../img/logos/uc-flor-completa.png') no-repeat center / contain;
+}
+.uc-video-portada > :not(.uc-video-portada__flor) { position: relative; z-index: 1; }
+.uc-video-portada .uc-video-portada__logo { display: block; width: 28cqw; min-width: 130px; height: auto; margin: 0 auto auto 0; align-self: flex-start; }
+.uc-video-portada__tema { font-size: max(.72rem, 1.5cqw); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--c-lima); }
+.uc-video-portada__titulo { font-size: max(1rem, 3.4cqw); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.uc-video-portada__nota { padding-top: 1.4cqw; border-top: 1px solid rgba(255, 255, 255, .35); font-size: max(.8rem, 1.6cqw); color: var(--c-lavanda); }
+.uc-video-portada__play {
+  position: absolute !important; right: 14cqw; top: 50%; translate: 0 -50%;
+  display: grid; place-items: center; width: 12cqw; min-width: 56px; aspect-ratio: 1; border-radius: 50%;
+  background: var(--c-coral); color: #fff; font-size: max(1.8rem, 6cqw);
+  box-shadow: 0 0 0 1.4cqw rgba(255, 255, 255, .14); transition: transform .2s, background-color .2s;
+}
+.uc-video-portada:is(:hover, :focus-visible) .uc-video-portada__play { transform: scale(1.08); background: #fff; color: var(--c-azul); }
+.uc-video-portada:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.uc-video-portada__origen {
+  position: absolute !important; right: 3cqw; bottom: 3cqw; padding: .5em 1.1em; border-radius: 999px;
+  background: var(--c-azul-hondo); font-size: max(.72rem, 1.4cqw); font-weight: 600;
+}
+@media (max-width: 600px) {
+  .uc-js .uc-video-portada { padding: 5cqw 24cqw 8cqw 8cqw; gap: 1.6cqw; }
+  .uc-video-portada__logo { min-width: 110px; }
+  .uc-video-portada__titulo { font-size: max(.9rem, 4.2cqw); }
+  .uc-video-portada__origen { display: none; }
+  .uc-video-portada__nota { display: none; }
+  .uc-video-portada__play { right: 7cqw; min-width: 48px; }
+}
