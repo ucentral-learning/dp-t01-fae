@@ -23,7 +23,7 @@ html:root {
   --c-azul:        #0D2566;   /* títulos, menú, portada, botón al pasar el cursor · 14,4:1 sobre blanco */
   --c-azul-hondo:  #091B4F;   /* tono sobre tono del azul (borde del degradado de la portada del diseñador) · solo gráfico */
   --c-coral:       #DB5738;   /* naranja de la guía · acentos, barras, progreso, foco; texto solo de 24 px o más (3,87:1) */
-  --c-coral-suave: #F2876B;   /* naranja claro · el naranja sobre azul (6,3:1) */
+  --c-coral-suave: #F2876B;   /* naranja claro · el naranja sobre azul (5,7:1) */
   --c-verde:       #636F03;   /* subtítulos, seleccionado, visitado, acierto · solo sobre claro */
   --c-lima:        #8BAA1F;   /* el verde sobre azul: portada, menú (5,3:1) */
   --c-vinotinto:   #AB2524;   /* instrucciones y error · 6,9:1 sobre blanco */

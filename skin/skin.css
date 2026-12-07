@@ -29,14 +29,14 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
 [data-version="clara"] .ova-brand-logo { background: var(--c-azul); padding: 10px 14px; border-radius: 12px; }
 [data-version="clara"][data-sidebar-collapsed="true"] .ova-brand-logo--mobile { padding: 6px; }
 
-/* --- Tokens del catálogo (catalogo.css): la negrilla del banner oscuro en coral suave (6,71:1 sobre el
-   azul marino; con el azul de información quedaba azul sobre azul), el bloque de la cita tipo 3 y las
+/* --- Tokens del catálogo (catalogo.css): la negrilla del banner oscuro en naranja claro (5,7:1 sobre el
+   azul; con el color de información quedaba poco legible sobre el azul), el bloque de la cita tipo 3 y las
    cadenas del bloque de código. --- */
 :root {
   --ova-banner-realce: var(--c-coral-suave);
   /* El realce del catálogo (número o paso activo, hilos, franjas, cifras sobre oscuro): el motor lo espera
-     claro, con el azul del menú encima; sin él cae al azul medio y el número activo quedaba en 2,10:1. En
-     la marca, el coral destaca: coral suave, 6,71:1 con el azul del menú. */
+     claro, con el azul del menú encima; sin él cae al color de acento, azul sobre azul. En la marca, el
+     naranja destaca: naranja claro, 5,7:1 con el azul del menú. */
   --ova-realce: var(--c-coral-suave);
   --ova-cita-bloque: var(--c-coral);   /* el bloque de la cita tipo 3, en naranja (solo gráfico) */
   --ova-codigo-cadena: var(--c-vinotinto);   /* las cadenas del bloque de código: vinotinto, 6,9:1 (el naranja no lleva texto pequeño) */
@@ -48,7 +48,8 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
   --ova-banner-claro: var(--bg-muted);
   --ova-codigo-fondo: var(--bg-surface);
   --ova-ficha: var(--bg-surface);   /* la lámina del Slide con retrato y el fondo de las fichas: blanco con filete */
-  --ova-cita-luz: var(--c-coral-suave);   /* las comillas de las citas oscuras: coral suave (6,71:1) en lugar del azul (2,10:1) */
+  --ova-cita-luz: var(--c-coral-suave);   /* las comillas de las citas oscuras: naranja claro (5,7:1) en lugar del azul */
+  --ova-oscuro-icono: var(--c-lima);   /* el ícono del recuadro de propósito sobre azul: lima (el verde de claro quedaba a 2,6:1) */
 }
 
 /* =========================================================
@@ -100,7 +101,7 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
 
 /* --- Contenido de la unidad: la lista que el motor escribe en {{TEMARIO}} (un .ova-bloque por
    tema, con sus secciones como filas que llevan a cada una). El motor no la viste. Tarjeta
-   blanca con el filo coral; el título del tema en azul marino; las secciones en dos columnas
+   blanca con el filo naranja; el título del tema en azul; las secciones en dos columnas
    cuando hay ancho; la flecha de cada fila aparece al pasar. --- */
 .ova-bloque {
   padding: 22px 26px;
@@ -137,7 +138,7 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
 .uc-referencias p { margin: 0 0 14px; padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
 
 /* --- Créditos: la pantalla que cierra la unidad, después de Referencias (semilla). Cargo y
-   persona en una rejilla, cada cargo con el filete coral; el pie con el © y la versión. El
+   persona en una rejilla, cada cargo con el filete naranja; el pie con el © y la versión. El
    cargo va como lo escribe el Word: sin mayúsculas forzadas. --- */
 .uc-creditos {
   padding: clamp(24px, 4vw, 40px);
@@ -461,9 +462,9 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
 .ova-escena { border: 1px solid var(--border-c); }
 .ova-ruta--iconos .ova-ruta__num { box-shadow: 0 0 0 6px var(--bg-app); }
 .ova-carrusel--slide:not(.ova-carrusel--fondo) .ova-carrusel__slide { border-color: var(--border-c); }
-/* El pódcast sin foto: el azul marino liso (el motor trae un degradado del acento). */
+/* El pódcast sin foto: el azul liso (el motor trae un degradado del acento). */
 .ova-episodio { --ova-episodio-portada: var(--c-azul); }
-/* La línea de tiempo tipo 1: el eje en azul marino liso; la ruta con iconos, el mismo hilo azul tenue. */
+/* La línea de tiempo tipo 1: el eje en azul liso; la ruta con iconos, el mismo hilo azul tenue. */
 .ova-hitos::before { background: var(--c-azul); }
 .ova-ruta--iconos { --ova-ruta-tenue: color-mix(in srgb, var(--c-azul) 22%, transparent); }
 /* Acordeón numerado: el número y las cabeceras con esquinas opuestas; cerrada, en blanco con filete. */
@@ -477,17 +478,17 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
 /* =========================================================
    INFOGRAFÍAS · familia activa desde UCEN-001 T7. Las versiones que declara catalogo.json → versiones.
    ========================================================= */
-/* Puntos interactivos: el punto en azul marino con un aro blanco que lo separa de la foto y el pulso en
-   coral; abierto, verde con la cifra en blanco (guía: seleccionado). El globo, en el azul del menú en las dos versiones,
-   con el título en coral suave. */
+/* Puntos interactivos: el punto en azul con un aro blanco que lo separa de la foto y el pulso en
+   naranja; abierto, verde con la cifra en blanco (guía: seleccionado). El globo, en el azul del menú en las dos versiones,
+   con el título en naranja claro. */
 .ova-hotspot__dot { box-shadow: 0 0 0 3px #fff; }
 .ova-hotspot__pulse { background: var(--c-coral); }
 .ova-hotspot:hover .ova-hotspot__dot, .ova-hotspot.is-open .ova-hotspot__dot { background: var(--c-verde); color: #fff; box-shadow: 0 0 0 3px #fff; }
 .ova-hotspot__tooltip { background: var(--c-deep); color: #fff; box-shadow: var(--shadow-md); border-radius: 0 14px 0 14px; }
 .ova-hotspot__tooltip strong { color: var(--c-coral-suave); }
 
-/* Cifras destacadas. Claras: la franja coral lisa (el filo de los destacados). Oscuras: el azul del menú
-   liso con el realce en coral suave (6,71:1) y, en la tarjeta, un cuarto de círculo azul marino en la
+/* Cifras destacadas. Claras: la franja naranja lisa (el filo de los destacados). Oscuras: el azul del menú
+   liso con el realce en naranja claro (5,7:1) y, en la tarjeta, un cuarto de círculo azul hondo en la
    esquina; planas, sin sombra. */
 .ova-cifra--clara::before { background: var(--c-coral); }
 .ova-indicador--claro::before { width: 6px; background: var(--c-coral); }
@@ -497,19 +498,36 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
 .ova-indicador--oscuro { --ova-indicador-fondo: var(--c-deep); }
 :is(.ova-cifra, .ova-indicador) { border-radius: 0 22px 0 22px; }
 
-/* Proceso escalonado (escalera y en fila): los peldaños suben del azul claro al azul medio (mezcla del azul) y al azul
-   marino, y la cima, la meta, en coral suave con la cifra en el azul del menú; el sol, en el azul del
-   menú. En fila, el filete del primer paso a 3:1 (azul marino al 55 %). */
+/* Proceso escalonado (escalera y en fila): los peldaños suben de los tonos claros a una mezcla del azul y al azul, y la
+   cima, la meta, en verde con la cifra en blanco (la guía: nunca naranja bajo un texto); el sol, en el azul
+   del menú. En fila, el filete del primer paso a 3:1 (azul al 55 %). */
 .ova-ciclo--escalonado, .ova-escalones {
   --ova-escalon-2: color-mix(in srgb, var(--c-azul) 62%, #fff);
-  --ova-escalon-4: var(--c-coral-suave);
-  --ova-escalon-tinta-4: var(--c-deep);
-  --ova-escalon-pila-4: #FBE7DF;
+  --ova-escalon-4: var(--c-verde);
+  --ova-escalon-tinta-4: #fff;
+  --ova-escalon-pila-4: color-mix(in srgb, var(--c-verde) 16%, #fff);
   --ova-escalon-borde-1: color-mix(in srgb, var(--c-azul) 55%, #fff);
 }
 .ova-escalones__paso:nth-child(4) .ova-escalones__titulo { border-top-color: var(--c-deep); }
 .ova-ciclo__sol { stroke: var(--c-deep); }
 .ova-escalones__sol { color: var(--c-deep); }
+
+/* Números en círculo y bloques con texto: sobre verde o morado, nunca sobre el naranja claro del realce
+   (guía §1.1 regla 8 y §1.4; auditoría UCEN-002). El realce sigue en naranja claro en hilos, filetes,
+   comillas y cifras grandes sobre azul, donde no lleva texto encima. */
+.ova-tabs--pasos .ova-tabs__btn.is-active .ova-tabs__num {
+  background: var(--c-verde); border-color: var(--c-verde); color: #fff;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-verde) 24%, transparent);
+}
+.ova-acordeon--numerado .ova-acordeon__item.is-open .ova-acordeon__num { background: var(--c-verde); color: #fff; }
+.ova-ruta--iconos .ova-ruta__num {
+  background: var(--c-verde); color: #fff;
+  box-shadow: 0 0 0 6px var(--bg-app), 0 10px 22px -6px color-mix(in srgb, var(--c-verde) 70%, transparent);
+}
+/* Solo la variante oscura: en --claras la tercera sigue en verde muy claro con el texto azul del catálogo
+   (re-auditoría 1). El avatar, como el de las otras dos oscuras: ícono blanco sobre blanco al 16 %. */
+.ova-tarjetas--conectadas:not(.ova-tarjetas--claras) .ova-tarjeta:nth-child(3) { background: var(--c-morado); color: #fff; }
+.ova-tarjetas--conectadas:not(.ova-tarjetas--claras) .ova-tarjeta:nth-child(3) .ova-tarjeta__avatar { background: rgba(255,255,255,.16); color: #fff; }
 
 /* Antes y después: la línea sin resplandor, con un filete blanco que la separa de la foto, y el control
    que se arrastra en naranja con las flechas en blanco (gráfico); el pie de la figura, con aire. */
@@ -520,7 +538,7 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
 /* =========================================================
    TARJETAS, INFOGRAFÍAS Y ACTIVIDADES · la familia gráfica (diagramador, T7): esquinas opuestas
    (con filo a la izquierda, rectas a ese lado), planas, sin sombra; el frente de las tarjetas que giran,
-   liso; al pasar, la tarjeta no gana sombra y su franja es coral.
+   liso; al pasar, la tarjeta no gana sombra y su franja es naranja.
    ========================================================= */
 :is(.ova-tarjetas:not(.ova-tarjetas--centradas, .ova-tarjetas--conectadas) > .ova-tarjeta, .ova-tarjetas--conectadas,
     .ova-mosaico__tarjeta, .ova-giro, .ova-giro__cara, .ova-hotspots, .ova-beforeafter, .ova-checklist) { border-radius: 0 22px 0 22px; }
@@ -577,14 +595,14 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
 }
 
 /* --- Listado de pasos vertical (kit HTML): el número en un círculo azul, la tarjeta con el filo
-   coral y esquinas opuestas; el hilo entre pasos, azul tenue. --- */
+   naranja y esquinas opuestas; el hilo entre pasos, azul tenue. --- */
 .ova-stepper--lista .ova-step__num { background: var(--c-azul); border-color: var(--c-azul); }
 .ova-stepper--lista .ova-step__num span { color: #fff; -webkit-text-fill-color: #fff; }
 .ova-stepper--lista .ova-step:hover .ova-step__num { background: var(--c-verde); border-color: var(--c-verde); }
 .ova-stepper--lista .ova-step:not(:last-child)::before { background: color-mix(in srgb, var(--c-azul) 22%, transparent); }
 .ova-stepper--lista .ova-step__card { border-left: 4px solid var(--c-coral); border-radius: 0 20px 20px 0; }
 
-/* --- Acordeón: esquinas opuestas; abierto, el filo coral; la flecha en un círculo que se vuelve
+/* --- Acordeón: esquinas opuestas; abierto, el filo naranja; la flecha en un círculo que se vuelve
    azul al abrir. --- */
 .ova-acordeon__item { border-radius: 0 20px 0 20px; }
 .ova-acordeon:not(.ova-acordeon--numerado) .ova-acordeon__item.is-open { border-color: var(--border-c); box-shadow: inset 4px 0 0 var(--c-coral), var(--shadow-sm); }
@@ -595,7 +613,7 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
 .ova-acordeon__item.is-open .ova-acordeon__chev { background: var(--c-azul); color: #fff; }
 
 /* --- Evaluación: la presentación en una tarjeta blanca de esquinas opuestas con el filo naranja
-   (solo gráfico: el texto sigue en azul); la barra de avance en coral; las opciones
+   (solo gráfico: el texto sigue en azul); la barra de avance en naranja; las opciones
    con esquinas opuestas y la letra en azul al pasar. --- */
 .ova-eval-intro__tarjeta {
   --ova-eval-intro-fondo: var(--bg-surface);
@@ -614,11 +632,19 @@ h1, h2, h3, h4, .ova-screen__title { font-family: var(--font-display); }
    verde, inactivo gris. Sin sombra (la piel es plana). Los estados no dependen solo del color: la
    opción elegida lleva además su marca o su borde.
    ========================================================= */
-.ova-btn--outline, .ova-btn--ghost { background: #fff; color: var(--c-azul); border: 1px solid var(--border-c); }
+/* El primario también en blanco (guía: --btn-bg #FFFFFF; el motor lo pinta con el azul de marca y al pasar
+   el cursor no cambiaba). */
+.ova-btn--outline, .ova-btn--ghost, .ova-btn--primary { background: #fff; color: var(--c-azul); border: 1px solid var(--border-c); box-shadow: none; }
 :is(.ova-btn--outline, .ova-btn--ghost, .ova-btn--primary):is(:hover, :focus-visible) { background: var(--c-azul); color: #fff; border-color: var(--c-azul); }
 .ova-btn:is(:disabled, [aria-disabled="true"]) { background: var(--c-inactivo); color: #fff; border-color: transparent; opacity: 1; }
+/* La pestaña activa en verde también en píldoras y en vertical: el motor las pinta con selectores de
+   tres clases, así que aquí van con el mismo peso (auditoría UCEN-002). */
 .ova-tabs__btn.is-active { background: var(--c-verde); color: #fff; box-shadow: none; }
 .ova-tabs__btn:not(.is-active):hover { background: var(--c-azul); color: #fff; }
+.ova-tabs.ova-tabs--pildoras .ova-tabs__btn.is-active,
+.ova-tabs.ova-tabs--vertical .ova-tabs__btn.is-active { background: var(--c-verde); border-color: var(--c-verde); color: #fff; box-shadow: none; }
+.ova-tabs.ova-tabs--pildoras .ova-tabs__btn:not(.is-active):hover,
+.ova-tabs.ova-tabs--vertical .ova-tabs__btn:not(.is-active):hover { background: var(--c-azul); border-color: var(--c-azul); color: #fff; }
 .ova-empar__item.is-selected { border-color: var(--c-verde); background: color-mix(in srgb, var(--c-verde) 10%, #fff); }
 .ova-quiz__opt.is-selected { border-color: var(--c-verde); }
 .ova-quiz__opt.is-selected .ova-quiz__opt-letter { background: var(--c-verde); color: #fff; border-color: var(--c-verde); }
