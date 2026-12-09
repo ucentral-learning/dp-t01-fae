@@ -1,4 +1,4 @@
-# Avance · Fundamentos y alineación estratégica · 2026-12-07
+# Avance · Fundamentos y alineación estratégica · 2026-12-09
 
 Esta entrega es un avance: lo que sigue está detenido y llega en una entrega siguiente.
 
